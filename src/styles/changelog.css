@@ -1,0 +1,72 @@
+/* Git-log style timeline: a dot on a vertical line, mono subject, small meta line. */
+.changelog {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.changelog li {
+  position: relative;
+  padding: 0 0 26px 34px;
+}
+.changelog li::before {
+  content: "";
+  position: absolute;
+  left: 7.5px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--color-line);
+}
+.changelog li:first-child::before { top: 14px; }
+.changelog li:last-child::before { bottom: auto; height: 14px; }
+.changelog li:only-child::before { display: none; }
+.changelog li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--color-line);
+  background: var(--color-card);
+}
+.changelog li:first-child::after { background: var(--acc); }
+.changelog li.planned::after {
+  border-style: dashed;
+  background: var(--color-card);
+}
+
+.changelog h4 {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 28px;
+  overflow-wrap: anywhere;
+}
+.changelog .when {
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--color-ink-muted);
+}
+.changelog .what {
+  max-width: 56ch;
+  margin-top: 6px;
+  font-size: 17px;
+  line-height: 1.55;
+}
+.changelog .tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 8px;
+  border: var(--border-width) solid var(--color-line);
+  background: var(--acc);
+  color: var(--acc-fg);
+  font-family: var(--font-text);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 18px;
+  vertical-align: 2px;
+}
+.changelog li.redacted h4 { letter-spacing: 0.02em; }
+.changelog li.redacted .what { color: var(--color-ink-muted); font-style: italic; }
+.changelog li.counter h4 { font-weight: 500; }

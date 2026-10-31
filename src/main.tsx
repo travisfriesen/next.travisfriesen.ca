@@ -8,6 +8,7 @@ import "@/styles/base.css";
 import "@/styles/ui.css";
 import "@/styles/rack.css";
 import "@/styles/panel.css";
+import "@/styles/changelog.css";
 import {App} from "@/App";
 
 createRoot(document.getElementById("root")!).render(
