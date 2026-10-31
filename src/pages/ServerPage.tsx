@@ -42,7 +42,10 @@ export const ProjectPage = () => {
             <h2>{data.title}</h2>
             <p className="sub">{data.summary}</p>
             <p className="meta-line" style={{margin: "0 0 12px"}}>status: {data.status}</p>
-            <p style={{marginBottom: 20}}><a href={data.repo}>View the source</a></p>
+            <div className="row" style={{marginBottom: 20}}>
+                <a href={data.repo}>View the source</a>
+                {data.link && <a href={data.link}>Visit the site</a>}
+            </div>
             <div className="prose"><Body components={mdxComponents}/></div>
             {data.tags.length > 0 && (
                 <ul className="chips" aria-label="Tags">

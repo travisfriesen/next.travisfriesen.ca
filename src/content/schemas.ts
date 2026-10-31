@@ -24,6 +24,7 @@ export const projectSchema = z.object({
     title: z.string().min(1),
     status: z.enum(["active", "wip", "shipped", "archived"]),
     repo: z.string().default("#"),
+    link: z.string().optional(),
     summary: z.string().min(1),
     tags: z.array(z.string()).default([]),
     order: z.number().default(0),

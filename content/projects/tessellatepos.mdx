@@ -1,0 +1,12 @@
+---
+title: "TessellatePOS"
+status: "active"
+repo: "https://github.com/tessellatepos/sdk"
+summary: "An expandable, modular point-of-sale platform, in progress since January 2026."
+tags: ["typescript", "vite", "react native", "express", "postgresql", "drizzle", "redis"]
+order: 1
+---
+
+- Typed domain models and an SDK layer are shared across a React web app, a React Native mobile client and an Express backend that uses Drizzle ORM.
+- Square's Payments and Orders APIs handle transactions from start to finish. Interfaces are in place so other payment providers can be added later.
+- PostgreSQL stores the data and Redis holds session and cache state.
