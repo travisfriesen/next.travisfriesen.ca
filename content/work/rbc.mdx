@@ -1,22 +1,22 @@
 ---
-title: "Platform engineering intern, RBC"
+title: "Software Developer Intern, RBC"
 org: "Royal Bank of Canada"
-role: "Platform engineering intern"
+role: "Software developer intern"
 start: "May 2025"
 end: "August 2026"
-summary: "Royal Bank of Canada, Toronto. Two terms, the latest May to August 2026."
+summary: "Royal Bank of Canada, Toronto. Two terms: quality engineering in 2025, software development in 2026."
 order: 1
 ---
 
-## Latest term, May to August 2026
+## Software Developer Intern, May to August 2026
 
-- Built a multi-language codebase parsing and enrichment pipeline, and made it roughly 8x faster with parallel and batch processing.
-- Designed an on-demand container platform on OpenShift and Kubernetes, so engineers stop waiting on long CI pipelines.
-- Built compliant base images with configurable runtimes, secret injection, an audited terminal connection and file transfer.
-- Architected an extendable scheduled-job service with pluggable job types, each with its own tables, API endpoints and UI pages.
+- Built a 7-stage codebase parsing and enrichment pipeline across COBOL, JCL, Java, C#, Python, JavaScript and database dialects, using tree-sitter and regex parsers.
+- Sped the pipeline up about 8x with parallel and batch processing. It now handles 70+ repositories in under 2 hours and produces about 15,000 Neo4j graph nodes that map dependencies inside each repository.
+- Designed an on-demand container orchestration platform and a job templating system with variable config on OpenShift and Kubernetes, to avoid the multi-hour delays of GitHub Actions pipelines.
+- Built compliant RHEL images with configurable runtimes (Python, Java, Node, .NET), Vault secret and credential injection, a WebSocket terminal with audit logging, and file I/O to manage the containers.
+- Architected an extendable cron-based job service that works with the container platform. Job types are pluggable and can register their own database tables, API endpoints and UI pages.
 
-## First term, May to August 2025
+## Quality Engineering Intern, May to August 2025
 
-- Migrated 30+ APIs from Jenkins to GitHub Actions with Ansible.
-- Wrote a Robot Framework library to extract and validate PDF form data.
-- Stabilized automated tests with better keywords and Python libraries.
+- Migrated 30+ APIs from Jenkins to GitHub Actions with Ansible, which made the pipelines easier to maintain and more consistent.
+- Wrote a custom Robot Framework library that extracts and validates PDF form data and handles form variations with regex-based comparisons. Stabilized the tests around it as needed.
