@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Travis Friesen</title>
+    <meta name="description" content="Travis Friesen: computer science student at the University of Manitoba and platform engineering intern at RBC." />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Travis Friesen" />
+    <meta property="og:title" content="Travis Friesen" />
+    <meta property="og:description" content="Clusters, pipelines and access control. Work, projects, homelab notes and datasheets." />
+    <meta property="og:image" content="/travis.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Travis Friesen" />
+    <meta name="twitter:description" content="Clusters, pipelines and access control. Work, projects, homelab notes and datasheets." />
+    <meta name="twitter:image" content="/travis.jpg" />
+
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (t !== "light" && t !== "dark") {
+            t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          }
+          document.documentElement.dataset.theme = t;
+        } catch (e) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

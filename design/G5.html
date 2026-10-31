@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Travis Friesen, rack site palettes</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+.th-light{--slabsub:#B7CAC5;--paper:#EDEDE9;--card:#FFFFFF;--rack:#E2E1DB;--ink:#17181A;--sub:#3A3C40;--muted:#4A4C50;--link:#B8380A;--line:#17181A;--shadow:#17181A;--slab:#1B2B2B;--slabfg:#E7EFEC;--slabhover:#2A4040;--slabsel:#FFD97A;--slabselfg:#17181A;--slabedge:#17181A;--codebg:#17181A;--codefg:#EDEDE9;--footbg:#17181A;--footfg:#EDEDE9;--t-amber:#F6E3B8;--t-blue:#D3DEF8;--t-green:#CDE8DC;--t-orange:#F6D2C5;--cable:#17181A;--hoverrow:#F8D9CB;--field:#FFFFFF}
+.th-dark{--paper:#0E1220;--card:#161C2E;--rack:#121828;--ink:#EEF1FA;--sub:#C5CCE0;--muted:#9AA4C2;--link:#FFB48A;--line:#6573A3;--shadow:#2A3558;--slab:#26385C;--slabsub:#B5C3E6;--slabfg:#EAF0FF;--slabhover:#314873;--slabsel:#FFD97A;--slabselfg:#17181A;--slabedge:#080C18;--codebg:#080B16;--codefg:#E7ECFA;--footbg:#080B16;--footfg:#E7ECFA;--t-amber:#4A3F1C;--t-blue:#243566;--t-green:#1E4636;--t-orange:#5A3220;--cable:#070A14;--hoverrow:#26304F;--field:#101628}
+.site{background:var(--paper);color:var(--ink)}
+a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:2px}
+a:hover{color:var(--link)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #4C8DFF;outline-offset:3px}
+.slab{box-sizing:border-box;width:100%;height:100%;border:2px solid var(--slabedge);border-left-width:9px;border-radius:0;background:var(--slab);color:var(--slabfg);text-align:left;font-family:'Archivo',sans-serif;padding:0 14px 0 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;transition:transform .12s,box-shadow .12s,background .12s}
+.slab:hover{background:var(--slabhover);transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--shadow)}
+.slab.on{background:var(--slabsel);color:var(--slabselfg);transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--shadow)}
+.slab.kin{box-shadow:inset 0 0 0 3px var(--slabsel)}
+.slab .nm{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:15px}
+.slab .rl{display:block;font-size:13px;font-weight:500;margin-top:2px;color:var(--slabsub)}
+.slab.on .rl{color:#3A2E0A}
+.led{width:8px;height:8px;flex:none;box-sizing:content-box;border:2px solid var(--slabedge)}
+.led.l{width:10px;height:10px;border-radius:50%;border-color:var(--line)}
+.fly{position:absolute;left:100%;z-index:6;width:292px;padding-left:12px;animation:pop .16s ease-out}
+@keyframes pop {
+  from { opacity: 0; transform: translateX(-8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fly { animation: none; }
+  .slab { transition: none; }
+}
+.flyrack{background:var(--rack);border:2px solid var(--line);box-shadow:8px 8px 0 var(--shadow);padding:0 0 4px}
+.flyhd{padding:12px 14px 8px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--sub)}
+.panel{color:var(--ink)}
+.panel h2{margin:0 0 8px;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:800;font-size:36px;line-height:1.08;letter-spacing:-0.02em}
+.panel h3.sec{margin:36px 0 14px;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:800;font-size:22px;letter-spacing:-0.01em}
+.panel .sub{margin:0 0 20px;font-size:17px;line-height:1.5;color:var(--sub)}
+.panel p.t{margin:0 0 14px;font-size:18px;line-height:1.6;max-width:58ch}
+.panel ul.b{margin:0 0 4px;padding-left:22px;font-size:18px;line-height:1.6;max-width:58ch}
+.file{display:block;margin:-40px -44px 28px;padding:10px 44px;border-bottom:2px solid var(--line);background:var(--acc);color:var(--accfg);font-family:'JetBrains Mono',monospace;font-weight:500;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.chips span{padding:3px 10px;border:2px solid var(--line);background:var(--acc);color:var(--accfg);font-family:'JetBrains Mono',monospace;font-size:14px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:2px solid var(--line);border-radius:0;background:#E8501A;color:#17181A;box-shadow:3px 3px 0 var(--shadow);font-family:'Archivo',sans-serif;font-weight:700;font-size:16px;cursor:pointer;transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.lnk{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;font-family:'Archivo',sans-serif;font-size:17px;font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer}
+.lnk:hover{color:var(--link)}
+.ent{position:relative;padding:0 0 26px 34px}
+.ent .ln{position:absolute;left:7.5px;width:3px;top:0;bottom:0;background:var(--line)}
+.ent.first .ln{top:14px}
+.ent.last .ln{bottom:auto;height:14px}
+.ent.only .ln{display:none}
+.ent .dt{position:absolute;left:0;top:6px;width:18px;height:18px;box-sizing:border-box;border:3px solid var(--line);background:var(--card)}
+.ent.first .dt{background:var(--acc)}
+.ent.fut .dt{border-style:dashed;background:var(--card)}
+.ent .sj{margin:0;font-family:'JetBrains Mono',monospace;font-weight:500;font-size:16px;line-height:28px;overflow-wrap:anywhere}
+.ent .mt{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.ent .bd{margin:6px 0 0;font-size:17px;line-height:1.55;max-width:56ch}
+.tag{display:inline-block;margin-left:8px;padding:0 8px;border:2px solid var(--line);background:var(--acc);color:var(--accfg);font-family:'Archivo',sans-serif;font-weight:700;font-size:13px;line-height:18px;vertical-align:2px}
+.node{display:flex;align-items:center;gap:10px;box-sizing:border-box;min-height:38px;padding:6px 10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:14px}
+.node .st{margin-left:auto;font-family:'Archivo',sans-serif;font-weight:600;font-size:12px;color:var(--link)}
+.card{box-sizing:border-box;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:14px;box-shadow:4px 4px 0 var(--shadow)}
+.card .cn{display:flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-weight:500;font-size:15px}
+.card .cd{margin:6px 0 0;font-size:13px;color:var(--sub);line-height:1.4}
+.ce{stroke:var(--cable)}
+.an{display:grid;grid-template-columns:78px minmax(0,1fr);column-gap:16px;padding:16px 8px 16px 0;border-top:2px solid var(--line);width:100%;text-align:left;background:none;border-left:0;border-right:0;border-bottom:0;cursor:pointer;font-family:'Archivo',sans-serif;color:var(--ink)}
+.an:hover{background:var(--hoverrow)}
+.an:hover h3{text-decoration:underline}
+.an .no{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:15px;padding:3px 0 0 8px}
+.an h3{margin:0 0 4px;font-size:20px;line-height:1.3;font-weight:700}
+.an p{margin:0;font-size:16px;line-height:1.5;color:var(--sub)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border-top:2px solid var(--line);border-bottom:2px solid var(--line);margin:0 0 24px}
+.meta div{padding:10px 14px 10px 0;font-size:15px}
+.meta b{display:block;font-size:13px;color:var(--muted);font-weight:700;margin-bottom:2px}
+.tbl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr);border-top:2px solid var(--line)}
+.tbl > div{padding:10px 14px 10px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5}
+.tbl .h{font-weight:700;font-size:13px;color:var(--muted)}
+.fld{display:block;margin:0 0 6px;font-size:15px;font-weight:700}
+.inp{display:block;box-sizing:border-box;width:100%;max-width:520px;margin:0 0 20px;padding:12px 14px;border:2px solid var(--line);border-radius:0;background:var(--field);font-family:'Archivo',sans-serif;font-size:17px;color:var(--ink)}
+.inp:focus{box-shadow:4px 4px 0 var(--acc)}
+.help{margin:-14px 0 20px;font-size:14px;color:var(--muted)}
+.fr{stroke:var(--line);stroke-width:2px}
+.fr.ac{fill:var(--acc)}
+.fr.wk{fill:var(--rack)}
+.ft.dk{fill:var(--accfg)}
+.ft.lt{fill:var(--ink)}
+.fl{stroke:var(--line);stroke-width:2px;fill:none}
+.swatch{display:inline-block;width:16px;height:16px;box-sizing:border-box;border:2px solid var(--line);background:linear-gradient(90deg,var(--ink) 50%,var(--paper) 50%)}
+@media (max-width: 860px) {
+  .shell { grid-template-columns: minmax(0, 1fr) !important; }
+  .fly { position: static; width: auto; padding: 10px 0 0; }
+}
+</style>
+</helmet>
+
+<div class="site {{themeCls}}" style="min-height: 1700px; box-sizing: border-box; font-family: 'Archivo', system-ui, sans-serif">
+<div style="max-width: 1120px; margin: 0 auto; padding: 0 28px 64px; box-sizing: border-box">
+
+<nav aria-label="Elsewhere" style="display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; padding: 12px 0; font-size: 16px; font-weight: 500">
+<span style="font-family: 'JetBrains Mono', monospace; padding: 10px 0">travisfriesen.ca</span>
+<div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: center"><a href="#" style="padding: 10px 0">GitHub</a><a href="#" style="padding: 10px 0">LinkedIn</a><button class="lnk" style="font-size: 16px; font-weight: 500" onClick="{{openContact}}">Contact</button><button class="lnk" style="font-size: 16px; font-weight: 500" onClick="{{toggleTheme}}" aria-pressed="{{isDark}}"><span class="swatch" aria-hidden="true"></span>{{themeLabel}}</button></div>
+</nav>
+
+<div class="shell" style="display: grid; grid-template-columns: 340px minmax(0, 1fr); column-gap: 40px; align-items: start; padding-top: 20px">
+
+<aside aria-label="Rack elevation" style="position: relative" onMouseLeave="{{closeFly}}">
+<div style="display: flex; gap: 10px">
+<div aria-hidden="true" style="width: 22px; display: flex; flex-direction: column">
+<sc-for list="{{units}}" as="n" hint-placeholder-count="14"><div style="height: 44px; display: flex; align-items: center; justify-content: flex-end; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted)">{{n}}</div></sc-for>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--rack); border: 2px solid var(--line)">
+<sc-for list="{{devices}}" as="d" hint-placeholder-count="7">
+<div style="height: 88px; padding: 3px 6px; box-sizing: border-box">
+<button class="slab {{d.cls}}" style="border-left-color: {{d.bar}}" onClick="{{d.pick}}" onMouseEnter="{{d.enter}}" onFocus="{{d.enter}}" aria-pressed="{{d.on}}">
+<span><span class="nm">{{d.name}}</span><span class="rl">{{d.role}}</span></span>
+<sc-if value="{{d.group}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2l5 5-5 5"></path></svg></sc-if>
+<sc-if value="{{d.server}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="display: flex; gap: 5px"><span class="led {{d.ring}}" style="background: {{d.led}}"></span><span class="led {{d.ring}}" style="background: {{d.led}}"></span></span></sc-if>
+</button>
+</div>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{showFly}}" hint-placeholder-val="{{ false }}">
+<div class="fly" style="top: {{flyTop}}px">
+<div class="flyrack">
+<div class="flyhd">{{flyName}}</div>
+<sc-for list="{{flyDevices}}" as="k" hint-placeholder-count="2">
+<div style="height: {{k.h}}px; padding: 3px 6px; box-sizing: border-box">
+<button class="slab {{k.cls}}" style="border-left-color: {{k.bar}}" onClick="{{k.pick}}" aria-pressed="{{k.on}}">
+<span><span class="nm">{{k.name}}</span><sc-if value="{{k.tall}}" hint-placeholder-val="{{ true }}"><span class="rl">{{k.role}}</span></sc-if></span>
+<span aria-hidden="true" style="display: flex; gap: 5px"><span class="led {{k.ring}}" style="background: #7FD6B0"></span><span class="led {{k.ring}}" style="background: #7FD6B0"></span></span>
+</button>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</aside>
+
+<main class="panel" style="background: var(--card); border: 2px solid var(--line); box-shadow: 10px 10px 0 var(--acc); --acc: {{acc}}; --accfg: {{accfg}}; padding: 40px 44px 48px; box-sizing: border-box; min-height: 640px; min-width: 0">
+
+<!-- about -->
+<sc-if value="{{show.about}}" hint-placeholder-val="{{ true }}">
+<div>
+<span class="file">content/about.md</span>
+<div style="display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start; margin-bottom: 24px">
+<img src="./assets/8680adaf794cef961e7d9e3564b09962.jpg" alt="Travis, giving a thumbs up on a footbridge at dusk" style="width: 150px; height: 150px; object-fit: cover; border: 2px solid var(--line); box-shadow: 6px 6px 0 #E8501A; flex: none">
+<h1 style="margin: 0; flex: 1 1 240px; font-weight: 800; font-stretch: 125%; font-size: clamp(36px, 5vw, 58px); line-height: 0.98; letter-spacing: -0.04em">Travis Friesen</h1>
+</div>
+<p class="t">I'm a computer science student at the University of Manitoba, with a philosophy minor. I like the part of software that keeps other software running: clusters, pipelines, access control.</p>
+<p class="t">At home I run a Kubernetes cluster and a Proxmox box. At work I've done two internship terms in platform engineering. On the side I build websites, Discord bots and the occasional hardware project.</p>
+<p class="sub" style="margin-top: 24px">Every unit in the rack is a server. Hover over work, projects or skills to see what's inside.</p>
+</div>
+</sc-if>
+
+<!-- group overview -->
+<sc-if value="{{show.group}}" hint-placeholder-val="{{ false }}">
+<div>
+<span class="file">{{grp.file}}</span>
+<h2>{{grp.title}}</h2>
+<p class="sub">{{grp.sub}}</p>
+<sc-for list="{{grp.items}}" as="it" hint-placeholder-count="2">
+<div style="border-top: 1px solid var(--line); padding: 6px 0 8px">
+<button class="lnk" onClick="{{it.pick}}" style="font-family: 'JetBrains Mono', monospace; font-weight: 500">{{it.name}}</button>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: var(--sub)">{{it.role}}</p>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<!-- server: work, projects, skills -->
+<sc-if value="{{show.server}}" hint-placeholder-val="{{ false }}">
+<div>
+<span class="file">{{sv.file}}</span>
+<h2>{{sv.title}}</h2>
+<p class="sub">{{sv.sub}}</p>
+<sc-if value="{{sv.hasBody}}" hint-placeholder-val="{{ true }}"><p class="t">{{sv.body}}</p></sc-if>
+<sc-if value="{{sv.hasBullets}}" hint-placeholder-val="{{ false }}"><ul class="b"><sc-for list="{{sv.bullets}}" as="bl" hint-placeholder-count="3"><li>{{bl.t}}</li></sc-for></ul></sc-if>
+<sc-if value="{{sv.hasChips}}" hint-placeholder-val="{{ true }}"><div class="chips"><sc-for list="{{sv.chips}}" as="c" hint-placeholder-count="3"><span>{{c.t}}</span></sc-for></div></sc-if>
+<sc-if value="{{sv.hasLinks}}" hint-placeholder-val="{{ false }}">
+<h3 class="sec">Used in</h3>
+<div style="display: flex; gap: 20px; flex-wrap: wrap"><sc-for list="{{sv.links}}" as="lk" hint-placeholder-count="2"><button class="lnk" onClick="{{lk.pick}}" style="font-family: 'JetBrains Mono', monospace; font-weight: 500">{{lk.name}}</button></sc-for></div>
+</sc-if>
+<sc-if value="{{sv.hasLog}}" hint-placeholder-val="{{ true }}">
+<h3 class="sec">Changelog</h3>
+<div>
+<sc-for list="{{sv.log}}" as="e" hint-placeholder-count="3">
+<div class="ent {{e.cls}}">
+<div class="ln"></div><div class="dt"></div>
+<div>
+<h4 class="sj" style="font-size: 16px">{{e.subject}}<sc-if value="{{e.hasTag}}" hint-placeholder-val="{{ false }}"><span class="tag">{{e.tag}}</span></sc-if></h4>
+<p class="mt">{{e.date}}</p>
+<sc-if value="{{e.hasBody}}" hint-placeholder-val="{{ false }}"><p class="bd">{{e.body}}</p></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{sv.hasSource}}" hint-placeholder-val="{{ false }}"><p style="margin: 8px 0 0"><a href="#">View the source</a></p></sc-if>
+</div>
+</sc-if>
+
+<!-- homelab -->
+<sc-if value="{{show.homelab}}" hint-placeholder-val="{{ false }}">
+<div>
+<span class="file">content/projects/homelab.md</span>
+<h2>homelab</h2>
+<p class="sub">A Proxmox cluster at home, with Kubernetes on top.</p>
+<p class="t">Three control-plane nodes and five workers run Cilium, MetalLB and Flux. CI runs on Forgejo with short-lived Vault tokens, and the infrastructure is described in OpenTofu and Ansible.</p>
+
+<h3 class="sec">Infrastructure</h3>
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 18px; font-size: 15px">
+<span class="led l" style="background: {{hl.overall}}" aria-hidden="true"></span>
+<span style="font-weight: 600">{{hl.summary}}</span>
+<span style="color: var(--muted)">Sample data until the live feed is connected.</span>
+</div>
+
+<div style="overflow-x: auto">
+<div style="width: 580px; margin: 0 auto; display: flex; flex-direction: column; align-items: center">
+<div class="card" style="padding: 6px 18px; box-shadow: none; background: var(--rack); color: var(--ink); font-family: 'JetBrains Mono', monospace; font-size: 14px">internet</div>
+<svg aria-hidden="true" width="12" height="30" viewBox="0 0 12 30" style="display: block"><path d="M6 0 V30" class="ce" stroke-width="10"></path><path d="M6 0 V30" stroke="#6F8A85" stroke-width="5"></path></svg>
+<div class="card" style="width: 230px; background: var(--t-orange)">
+<div class="cn"><span class="led l" style="background: {{hl.fw.color}}"></span>opnsense</div>
+<p class="cd">Firewall and router. Everything else sits behind it.</p>
+</div>
+<svg aria-hidden="true" width="580" height="70" viewBox="0 0 580 70" style="display: block" fill="none" stroke-linejoin="round">
+<path d="M250 0 V30 H65 V70" class="ce" stroke-width="10"></path>
+<path d="M290 0 V70" class="ce" stroke-width="10"></path>
+<path d="M330 0 V30 H515 V70" class="ce" stroke-width="10"></path>
+<path d="M250 0 V30 H65 V70" stroke="#E3A02B" stroke-width="5"></path>
+<path d="M290 0 V70" stroke="#2D5BD1" stroke-width="5"></path>
+<path d="M330 0 V30 H515 V70" stroke="#4FB58A" stroke-width="5"></path>
+</svg>
+<div style="display: flex; gap: 10px; align-items: flex-start; width: 580px">
+<div class="card" style="width: 130px; flex: none; background: var(--t-amber)">
+<div class="cn"><span class="led l" style="background: {{hl.nas.color}}"></span>nas</div>
+<p class="cd">More than 14 TB of storage.</p>
+<sc-if value="{{hl.nas.stShow}}" hint-placeholder-val="{{ false }}"><p class="cd" style="color: var(--link)">{{hl.nas.stText}}</p></sc-if>
+</div>
+<div class="card" style="width: 300px; flex: none; background: var(--t-blue)">
+<div class="cn"><span class="led l" style="background: #1C9A5E"></span>proxmox</div>
+<p class="cd" style="margin-bottom: 12px">About 50 cores and 100+ GB of RAM across the cluster.</p>
+<div style="border: 2px dashed var(--line); padding: 10px">
+<p class="cd" style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; color: var(--ink)">kubernetes, kubeadm</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{hl.nodes}}" as="nd" hint-placeholder-count="8">
+<div class="node"><span class="led" style="background: {{nd.color}}" aria-hidden="true"></span>{{nd.name}}<sc-if value="{{nd.stShow}}" hint-placeholder-val="{{ false }}"><span class="st">{{nd.stText}}</span></sc-if></div>
+</sc-for>
+</div>
+</div>
+</div>
+<div class="card" style="width: 130px; flex: none; background: var(--t-green)">
+<div class="cn"><span class="led l" style="background: {{hl.ovh.color}}"></span>ovh</div>
+<p class="cd">A remote server, off-site.</p>
+<sc-if value="{{hl.ovh.stShow}}" hint-placeholder-val="{{ false }}"><p class="cd" style="color: var(--link)">{{hl.ovh.stText}}</p></sc-if>
+</div>
+</div>
+</div>
+</div>
+
+<div style="display: flex; gap: 22px; flex-wrap: wrap; margin: 20px 0 0; font-size: 14px; color: var(--sub)">
+<span style="display: inline-flex; align-items: center; gap: 8px"><span class="led l" style="background: #1C9A5E; box-shadow: none"></span>Up</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span class="led l" style="background: #E0A100; box-shadow: none"></span>Degraded</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span class="led l" style="background: #D63A2F; box-shadow: none"></span>Down</span>
+</div>
+
+<h3 class="sec">Changelog</h3>
+<div>
+<sc-for list="{{hl.log}}" as="e" hint-placeholder-count="4">
+<div class="ent {{e.cls}}">
+<div class="ln"></div><div class="dt"></div>
+<div>
+<h4 class="sj" style="font-size: 16px">{{e.subject}}</h4>
+<p class="mt">{{e.date}}</p>
+<sc-if value="{{e.hasBody}}" hint-placeholder-val="{{ false }}"><p class="bd">{{e.body}}</p></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+<p style="margin: 8px 0 0"><a href="#">Read the notes</a></p>
+</div>
+</sc-if>
+
+<!-- posts index -->
+<sc-if value="{{show.postIndex}}" hint-placeholder-val="{{ false }}">
+<div>
+<span class="file">content/posts/</span>
+<h2>Datasheets</h2>
+<p class="sub">Write-ups of things I've built, laid out like application notes.</p>
+<sc-for list="{{posts}}" as="p" hint-placeholder-count="3">
+<button class="an" onClick="{{p.open}}"><span class="no">{{p.no}}</span><span><h3>{{p.title}}</h3><p>{{p.sum}}</p><p style="margin-top: 4px; font-size: 14px; color: var(--muted)">{{p.date}}</p></span></button>
+</sc-for>
+<div style="border-top: 1px solid var(--line)"></div>
+</div>
+</sc-if>
+
+<!-- post article -->
+<sc-if value="{{show.postArt}}" hint-placeholder-val="{{ false }}">
+<article>
+<span class="file">content/posts/{{art.no}}.md</span>
+<button class="lnk" onClick="{{backToPosts}}" style="margin-bottom: 8px">All datasheets</button>
+<p style="margin: 8px 0 12px; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 16px; color: var(--link)">{{art.no}}</p>
+<h2 style="font-size: clamp(30px, 4vw, 42px); margin-bottom: 24px">{{art.title}}</h2>
+<div class="meta">
+<div><b>Author</b>Travis Friesen</div>
+<div><b>Date</b>{{art.date}}</div>
+<div><b>Revision</b>1</div>
+<div><b>Applies to</b>{{art.applies}}</div>
+</div>
+<div style="background: var(--acc); color: var(--accfg); border: 2px solid var(--line); padding: 16px 20px; margin-bottom: 8px">
+<p style="margin: 0 0 4px; font-weight: 700; font-size: 14px">Abstract</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.5">[One or two sentences that say what this note covers and what a reader will be able to do afterwards.]</p>
+</div>
+<h3 class="sec">Overview</h3>
+<p class="t">{{art.overview}}</p>
+<sc-if value="{{art.full}}" hint-placeholder-val="{{ false }}">
+<div>
+<figure style="margin: 24px 0">
+<svg viewBox="0 0 560 190" role="img" aria-label="Three control-plane nodes above five worker nodes" style="display: block; width: 100%; height: auto">
+<g font-family="Archivo, sans-serif" font-size="13" font-weight="600">
+<rect class="fr ac" x="70" y="8" width="120" height="40"></rect><text class="ft dk" x="130" y="33" text-anchor="middle">control plane 1</text>
+<rect class="fr ac" x="220" y="8" width="120" height="40"></rect><text class="ft dk" x="280" y="33" text-anchor="middle">control plane 2</text>
+<rect class="fr ac" x="370" y="8" width="120" height="40"></rect><text class="ft dk" x="430" y="33" text-anchor="middle">control plane 3</text>
+<path class="fl" d="M280 48 V92 M50 92 H510 M50 92 V120 M165 92 V120 M280 92 V120 M395 92 V120 M510 92 V120"></path>
+<rect class="fr wk" x="4" y="120" width="92" height="40"></rect><text class="ft lt" x="50" y="145" text-anchor="middle">worker 1</text>
+<rect class="fr wk" x="119" y="120" width="92" height="40"></rect><text class="ft lt" x="165" y="145" text-anchor="middle">worker 2</text>
+<rect class="fr wk" x="234" y="120" width="92" height="40"></rect><text class="ft lt" x="280" y="145" text-anchor="middle">worker 3</text>
+<rect class="fr wk" x="349" y="120" width="92" height="40"></rect><text class="ft lt" x="395" y="145" text-anchor="middle">worker 4</text>
+<rect class="fr wk" x="464" y="120" width="92" height="40"></rect><text class="ft lt" x="510" y="145" text-anchor="middle">worker 5</text>
+</g>
+</svg>
+<figcaption style="margin-top: 8px; font-size: 14px; color: var(--muted)">Figure 1. Node layout of the cluster.</figcaption>
+</figure>
+<h3 class="sec">Syncing the cluster from Git</h3>
+<p class="t">A Flux Kustomization points at a path in the repository and applies whatever it finds there on a timer.</p>
+<pre style="margin: 0 0 8px; padding: 18px 20px; background: var(--codebg); color: var(--codefg); border: 2px solid var(--line); overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: 14px; line-height: 1.6">apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: apps
+  namespace: flux-system
+spec:
+  interval: 10m
+  path: ./clusters/home/apps
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-system</pre>
+<h3 class="sec">What each part does</h3>
+<div class="tbl">
+<div class="h">Part</div><div class="h">Role</div><div class="h">Notes</div>
+<div><b>Cilium</b></div><div>Pod networking</div><div>[Notes]</div>
+<div><b>MetalLB</b></div><div>Service addresses</div><div>[Notes]</div>
+<div><b>Flux</b></div><div>GitOps</div><div>[Notes]</div>
+</div>
+</div>
+</sc-if>
+<h3 class="sec">Revision history</h3>
+<div class="tbl" style="grid-template-columns: 90px 130px minmax(0, 1fr)">
+<div class="h">Revision</div><div class="h">Date</div><div class="h">Change</div>
+<div>1</div><div>{{art.date}}</div><div>First published</div>
+</div>
+</article>
+</sc-if>
+
+<!-- contact -->
+<sc-if value="{{show.contact}}" hint-placeholder-val="{{ false }}">
+<div>
+<span class="file">content/contact.md</span>
+<h2>Send a message</h2>
+<p class="sub">It goes straight to my inbox, and I'll reply to the address you give.</p>
+
+<sc-if value="{{form.idle}}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{form.submit}}" style="position: relative">
+<label class="fld" for="f-name">Name</label>
+<input class="inp" id="f-name" name="name" type="text" required="" autocomplete="name">
+<label class="fld" for="f-email">Email</label>
+<input class="inp" id="f-email" name="email" type="email" required="" autocomplete="email">
+<p class="help">Only used to reply to you.</p>
+<label class="fld" for="f-msg">Message</label>
+<textarea class="inp" id="f-msg" name="message" rows="6" required="" style="resize: vertical"></textarea>
+<div aria-hidden="true" style="position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden"><label for="f-web">Leave this empty</label><input id="f-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<div style="max-width: 520px; box-sizing: border-box; border: 2px dashed var(--line); padding: 16px; margin: 0 0 20px; font-size: 14px; color: var(--muted)">[Spam check widget goes here]</div>
+<button class="btn" type="submit">Send message</button>
+</form>
+</sc-if>
+
+<sc-if value="{{form.sent}}" hint-placeholder-val="{{ false }}">
+<div style="max-width: 520px; background: var(--t-green); border: 2px solid var(--line); box-shadow: 6px 6px 0 var(--shadow); padding: 24px">
+<p style="margin: 0 0 6px; font-weight: 700; font-size: 20px">Message sent</p>
+<p style="margin: 0 0 16px; font-size: 17px; line-height: 1.5">Thanks. I'll reply to the email address you gave.</p>
+<button class="btn" onClick="{{form.reset}}">Send another message</button>
+</div>
+</sc-if>
+
+<sc-if value="{{form.error}}" hint-placeholder-val="{{ false }}">
+<div style="max-width: 520px; background: var(--t-orange); border: 2px solid var(--line); box-shadow: 6px 6px 0 var(--shadow); padding: 24px">
+<p style="margin: 0 0 6px; font-weight: 700; font-size: 20px">Message not sent</p>
+<p style="margin: 0 0 16px; font-size: 17px; line-height: 1.5">The form couldn't reach the server. Check your connection and try again. Your message is still in the form.</p>
+<button class="btn" onClick="{{form.reset}}">Back to the form</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<p style="margin: 40px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--muted)">{{posLabel}}</p>
+</main>
+</div>
+
+<footer style="margin-top: 48px; background: var(--footbg); color: var(--footfg); border: 2px solid var(--line); box-shadow: 8px 8px 0 #E8501A; display: flex; flex-wrap: wrap; align-items: stretch">
+<div style="background: #E8501A; color: #17181A; padding: 14px 20px; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 15px; display: flex; align-items: center">[commit hash]</div>
+<div style="flex: 1 1 320px; padding: 14px 20px; font-size: 15px; line-height: 1.5; display: flex; align-items: center">Deployed [date], straight from the repo that holds every page of this site.</div>
+<div style="padding: 14px 20px; font-size: 15px; display: flex; align-items: center">© 2026 Travis Friesen</div>
+</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","default":"travis","options":["travis","work","projects","skills","homelab","posts","contact","rbc","uofm","harness","wifi","platform","iac","hardware","languages"]},"palette":{"editor":"enum","default":"vivid","options":["vivid","between","pastel"]},"theme":{"editor":"enum","default":"light","options":["light","dark"]},"statusDemo":{"editor":"enum","default":"mixed","options":["allUp","mixed","incident"]},"formPreview":{"editor":"enum","default":"idle","options":["idle","sent","error"]},"$preview":{"width":1280,"height":1700}}'>
+class Component extends DCLogic {
+renderVals() {
+const set = (o) => this.setState(o);
+const sel = this.state.sel ?? this.props.start ?? 'travis';
+const fly = this.state.fly ?? null;
+const postId = this.state.post ?? null;
+const demo = this.props.statusDemo ?? 'mixed';
+
+const t = (arr) => arr.map((x) => ({ t: x }));
+const entry = (subject, date, body, extra) => Object.assign({ subject: subject, date: date, body: body || '', hasBody: !!body, hasTag: false, tag: '', future: false }, extra || {});
+
+const S = {
+travis: { kind: 'about', name: 'travis', role: 'About' },
+work: { kind: 'group', name: 'work', role: '2 servers', file: 'content/work/', title: 'Work', sub: 'Where I have worked and studied. Each one is a server with its own changelog.', kids: ['rbc', 'uofm'] },
+projects: { kind: 'group', name: 'projects', role: '2 servers', file: 'content/projects/', title: 'Projects', sub: 'Things I build outside of work. Each one is a server with its own changelog.', kids: ['harness', 'wifi'] },
+skills: { kind: 'group', name: 'skills', role: '4 servers', file: 'content/skills/', title: 'Skills', sub: 'What I work with, and where it shows up.', kids: ['platform', 'iac', 'hardware', 'languages'] },
+homelab: { kind: 'homelab', name: 'homelab', role: 'Infrastructure' },
+posts: { kind: 'posts', name: 'posts', role: 'Datasheets' },
+contact: { kind: 'contact', name: 'contact', role: 'Send a message' },
+rbc: { kind: 'server', name: 'rbc-toronto', role: 'Platform engineering intern', u: 2, file: 'content/work/rbc.md', title: 'Platform engineering intern, RBC', sub: 'Royal Bank of Canada, Toronto. Two terms, the latest May to August 2026.', bullets: ['Proof-of-concept AI-assisted developer platform', 'Container orchestration on OpenShift and Kubernetes', 'Pipelines that parse codebases written in several languages', 'Access management'], log: [
+entry('feat(platform): AI-assisted developer platform', 'May to August 2026', 'A proof of concept with AI assistance built into the developer workflow.', { hasTag: true, tag: 'latest' }),
+entry('feat(parsing): pipelines for codebases in several languages', 'May to August 2026'),
+entry('feat(access): access management', 'May to August 2026'),
+entry('chore(orchestration): OpenShift and Kubernetes', '[dates]'),
+entry('init: first internship term', '[dates]', '[What I worked on.]')
+] },
+uofm: { kind: 'server', name: 'uofm', role: '', u: 1, file: 'content/work/uofm.md', title: 'Computer Science, philosophy minor', sub: 'University of Manitoba, Winnipeg. Expected graduation April 2029.', log: [
+entry('chore: graduate', 'April 2029', '', { future: true }),
+entry('init: computer science, philosophy minor', '[start date]')
+] },
+harness: { kind: 'server', name: 'harness', role: 'Agent workflow tool', u: 2, file: 'content/projects/harness.md', title: '[harness name]', sub: 'A tool that runs coding agents through my own workflow.', body: 'Work moves through card, spec, plan, build, review, test and document. It has a web UI and runs as a container at home.', chips: ['vite', 'oci'], source: true, log: [
+entry('wip: web UI', 'In progress', '', { future: true }),
+entry('init: workflow from card to commit', '[date]')
+] },
+wifi: { kind: 'server', name: 'wifi-sensing', role: '', u: 1, file: 'content/projects/wifi-sensing.md', title: 'wifi-sensing', sub: 'Built at Hack the Valley 11, a 36-hour hackathon at the University of Toronto.', body: 'A Raspberry Pi 4B listens while a Pico 2 W transmits, and movement shows up in the Wi-Fi channel data.', chips: ['raspberry pi 4b', 'pico 2 w'], source: true, log: [
+entry('feat(sensing): detect movement from Wi-Fi channel data', 'Hack the Valley 11, 2026'),
+entry('init: Pi 4B receiver, Pico 2 W transmitter', 'Hack the Valley 11, 2026')
+] },
+platform: { kind: 'server', name: 'platform', role: 'Clusters and GitOps', u: 2, file: 'content/skills/platform.md', title: 'Platform engineering', sub: 'Clusters, GitOps and short-lived credentials.', chips: ['kubernetes', 'openshift', 'cilium', 'metallb', 'flux', 'forgejo actions', 'vault'], links: ['rbc', 'homelab'] },
+iac: { kind: 'server', name: 'iac', role: '', u: 1, file: 'content/skills/iac.md', title: 'Infrastructure as code', sub: 'Describe it in code, let a controller keep it that way.', chips: ['opentofu', 'ansible', 'kustomize'], links: ['homelab'] },
+hardware: { kind: 'server', name: 'hardware', role: '', u: 1, file: 'content/skills/hardware.md', title: 'Hardware and virtualization', sub: 'Machines I run and the small boards I build with.', chips: ['proxmox', 'opnsense', 'raspberry pi'], links: ['homelab', 'wifi'] },
+languages: { kind: 'server', name: 'languages', role: '', u: 1, file: 'content/skills/languages.md', title: 'Languages', sub: '[Languages from your resume go here.]', chips: ['[language]', '[language]', '[language]'], links: [] }
+};
+
+const parentOf = {};
+['work', 'projects', 'skills'].forEach((g) => S[g].kids.forEach((k) => { parentOf[k] = g; }));
+
+// homelab status
+const stOf = (id) => {
+if (demo === 'mixed' && id === 'w4') return 'degraded';
+if (demo === 'incident' && id === 'w4') return 'degraded';
+if (demo === 'incident' && id === 'nas') return 'down';
+return 'up';
+};
+const COL = { up: '#1C9A5E', degraded: '#E0A100', down: '#D63A2F' };
+const mk = (id, name) => { const s = stOf(id); return { name: name, st: s, color: COL[s], stShow: s !== 'up', stText: s === 'degraded' ? 'degraded' : 'down' }; };
+const nodes = [mk('c1', 'cp-1'), mk('c2', 'cp-2'), mk('c3', 'cp-3'), mk('w1', 'w-1'), mk('w2', 'w-2'), mk('w3', 'w-3'), mk('w4', 'w-4'), mk('w5', 'w-5')];
+const fw = mk('fw', 'opnsense');
+const nas = mk('nas', 'nas');
+const ovh = mk('ovh', 'ovh');
+const all = nodes.concat([fw, nas, ovh]);
+const upCount = all.filter((x) => x.st === 'up').length;
+const anyDown = all.some((x) => x.st === 'down');
+const anyDeg = all.some((x) => x.st === 'degraded');
+const overall = anyDown ? COL.down : anyDeg ? COL.degraded : COL.up;
+const hlLog = [
+entry('feat(ci): zero standing privileges', '[date]', 'CI jobs on Forgejo Actions get short-lived Vault tokens instead of stored credentials.'),
+entry('feat(cluster): high-availability Kubernetes', '[date]', 'Three control-plane nodes and five workers, running Cilium, MetalLB and Flux.'),
+entry('feat(iac): OpenTofu and Ansible', '[date]', 'The infrastructure is described in code and reconciled by Flux.'),
+entry('init: Proxmox cluster', '[date]')
+];
+const lineCls = (arr) => arr.map((e, i) => {
+const pos = arr.length === 1 ? 'only' : i === 0 ? 'first' : i === arr.length - 1 ? 'last' : '';
+return Object.assign({}, e, { cls: pos + (e.future ? ' fut' : '') });
+});
+const hl = { fw: fw, nas: nas, ovh: ovh, nodes: nodes, overall: overall, summary: upCount + ' of ' + all.length + ' systems up', log: lineCls(hlLog) };
+
+const PAL = {
+pastel: { travis: '#FFB48A', work: '#A9BCFF', projects: '#FFD97A', skills: '#9FDDBE', homelab: '#FFB48A', posts: '#A9BCFF', contact: '#FFD97A' },
+between: { travis: '#F47C4B', work: '#7C93F2', projects: '#F2BC52', skills: '#5FB88C', homelab: '#F47C4B', posts: '#7C93F2', contact: '#F2BC52' },
+vivid: { travis: '#E8501A', work: '#2D5BD1', projects: '#E3A02B', skills: '#166E47', homelab: '#E8501A', posts: '#2D5BD1', contact: '#E3A02B' }
+};
+const palName = this.props.palette ?? 'vivid';
+const pal = PAL[palName] || PAL.pastel;
+const fgFor = (hex) => (palName === 'vivid' && (hex === '#2D5BD1' || hex === '#166E47')) ? '#FFFFFF' : '#17181A';
+const ACC = {};
+Object.keys(pal).forEach((key) => { ACC[key] = { c: pal[key], f: fgFor(pal[key]) }; });
+const theme = this.state.theme ?? this.props.theme ?? 'light';
+// main rack
+const mainIds = ['travis', 'work', 'projects', 'skills', 'homelab', 'posts', 'contact'];
+const selParent = parentOf[sel] || null;
+const devices = mainIds.map((id) => {
+const d = S[id];
+const isGroup = d.kind === 'group';
+const on = id === sel;
+return {
+name: d.name, role: d.role, group: isGroup, server: !isGroup,
+on: on,
+cls: (on ? 'on' : '') + (!on && selParent === id ? ' kin' : ''),
+led: id === 'homelab' ? overall : '#7FD6B0', bar: ACC[id].c,
+ring: on ? 'ring' : '',
+enter: () => set({ fly: isGroup ? id : null }),
+pick: () => set({ sel: id, fly: isGroup ? id : null, post: null })
+};
+});
+
+// flyout rack
+const showFly = !!fly && S[fly] && S[fly].kind === 'group';
+const flyDevices = showFly ? S[fly].kids.map((k) => ({
+name: S[k].name, role: S[k].role, tall: S[k].u > 1, h: S[k].u * 44, on: k === sel, bar: ACC[fly].c,
+cls: k === sel ? 'on' : '', ring: k === sel ? 'ring' : '',
+pick: () => set({ sel: k, fly: null, post: null })
+})) : [];
+const flyTop = showFly ? mainIds.indexOf(fly) * 88 + 1 : 0;
+const flyName = showFly ? S[fly].name + ', ' + S[fly].kids.length + ' servers' : '';
+
+// panels
+const kind = S[sel].kind;
+const show = { about: kind === 'about', group: kind === 'group', server: kind === 'server', homelab: kind === 'homelab', postIndex: kind === 'posts' && !postId, postArt: kind === 'posts' && !!postId, contact: kind === 'contact' };
+
+let grp = { file: '', title: '', sub: '', items: [] };
+if (kind === 'group') {
+const g = S[sel];
+grp = { file: g.file, title: g.title, sub: g.sub, items: g.kids.map((k) => ({ name: S[k].name, role: S[k].title, pick: () => set({ sel: k, fly: null }) })) };
+}
+let sv = { file: '', title: '', sub: '', body: '', hasBody: false, bullets: [], hasBullets: false, chips: [], hasChips: false, links: [], hasLinks: false, log: [], hasLog: false, hasSource: false };
+if (kind === 'server') {
+const s = S[sel];
+sv = {
+file: s.file, title: s.title, sub: s.sub, body: s.body || '', hasBody: !!s.body,
+bullets: t(s.bullets || []), hasBullets: !!(s.bullets && s.bullets.length),
+chips: t(s.chips || []), hasChips: !!(s.chips && s.chips.length),
+links: (s.links || []).map((l) => ({ name: S[l].name, pick: () => set({ sel: l, fly: null }) })), hasLinks: !!(s.links && s.links.length),
+log: lineCls(s.log || []), hasLog: !!(s.log && s.log.length),
+hasSource: !!s.source
+};
+}
+
+// posts
+const P = [
+{ id: 'an3', no: 'AN-003', title: 'Sensing movement with Wi-Fi at Hack the Valley 11', sum: 'Channel data from a Pi 4B receiver and a Pico 2 W transmitter.', date: 'October 2026', applies: 'Raspberry Pi 4B, Pico 2 W', overview: '[The post is written in markdown and starts here.]', full: false },
+{ id: 'an2', no: 'AN-002', title: 'Zero standing privileges for CI with Forgejo and Vault', sum: 'Short-lived tokens in place of stored credentials.', date: '[date]', applies: 'Forgejo Actions, Vault', overview: '[The post is written in markdown and starts here.]', full: false },
+{ id: 'an1', no: 'AN-001', title: 'Running high-availability Kubernetes at home with Flux', sum: 'Three control-plane nodes, five workers and a GitOps loop.', date: '[date]', applies: 'kubeadm, Cilium, MetalLB, Flux', overview: 'The cluster has three control-plane nodes and five workers. Cilium handles pod networking, MetalLB hands out addresses to services, and Flux keeps the cluster in step with a Git repository.', full: true }
+];
+const posts = P.map((p) => Object.assign({}, p, { open: () => set({ post: p.id }) }));
+const art = P.filter((p) => p.id === postId)[0] || P[2];
+
+// contact form
+const fs = this.state.form ?? this.props.formPreview ?? 'idle';
+const form = {
+idle: fs === 'idle', sent: fs === 'sent', error: fs === 'error',
+submit: (e) => { if (e && e.preventDefault) e.preventDefault(); set({ form: 'sent' }); },
+reset: () => set({ form: 'idle' })
+};
+
+// position label
+let posLabel = '';
+const idx = mainIds.indexOf(selParent || sel);
+if (idx >= 0) { const first = 14 - idx * 2; posLabel = 'Rack position U' + first + ' to U' + (first - 1); }
+
+const units = [];
+for (let n = 14; n >= 1; n--) units.push(n);
+
+return {
+acc: ACC[selParent || sel].c, accfg: ACC[selParent || sel].f, themeCls: theme === 'dark' ? 'th-dark' : 'th-light', isDark: theme === 'dark', themeLabel: theme === 'dark' ? 'Light theme' : 'Dark theme', toggleTheme: () => set({ theme: theme === 'dark' ? 'light' : 'dark' }), devices, units, showFly, flyDevices, flyTop, flyName, show, grp, sv, hl, posts, art, form, posLabel,
+backToPosts: () => set({ post: null }),
+closeFly: () => set({ fly: null }),
+openContact: () => set({ sel: 'contact', fly: null })
+};
+}
+}
+</script>
+</body>
+</html>
