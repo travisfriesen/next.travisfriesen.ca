@@ -1,0 +1,73 @@
+/* Small shared controls: buttons, text links, chips, swatch. */
+.lnk {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-text);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.lnk:hover { color: var(--color-link); }
+.lnk.mono { font-family: var(--font-mono); font-weight: 500; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 20px;
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-0);
+  background: var(--color-orange);
+  color: var(--on-orange);
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-text);
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.btn:hover {
+  color: var(--on-orange);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--color-shadow);
+}
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--color-shadow);
+}
+.btn[disabled] { opacity: 0.6; cursor: progress; transform: none; }
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.chips li {
+  padding: 3px 10px;
+  border: var(--border-width) solid var(--color-line);
+  background: var(--acc, var(--color-orange));
+  color: var(--acc-fg, var(--on-orange));
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+.swatch {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: var(--border-width) solid var(--color-line);
+  background: linear-gradient(90deg, var(--color-ink) 50%, var(--color-paper) 50%);
+}
