@@ -9,6 +9,7 @@ import "@/styles/ui.css";
 import "@/styles/rack.css";
 import "@/styles/panel.css";
 import "@/styles/changelog.css";
+import "@/styles/posts.css";
 import {App} from "@/App";
 
 createRoot(document.getElementById("root")!).render(

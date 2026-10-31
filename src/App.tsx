@@ -2,6 +2,8 @@ import {BrowserRouter, Route, Routes} from "react-router";
 import {Layout} from "@/components/Layout";
 import {AboutPage} from "@/pages/AboutPage";
 import {GroupPage} from "@/pages/GroupPage";
+import {PostArticle} from "@/components/PostArticle";
+import {PostIndex} from "@/components/PostIndex";
 import {NotFoundPage} from "@/pages/NotFoundPage";
 import {ProjectPage, SkillPage, WorkPage} from "@/pages/ServerPage";
 
@@ -16,6 +18,8 @@ export const App = () => (
                 <Route path="projects/:slug" element={<ProjectPage/>}/>
                 <Route path="skills" element={<GroupPage id="skills"/>}/>
                 <Route path="skills/:slug" element={<SkillPage/>}/>
+                <Route path="posts" element={<PostIndex/>}/>
+                <Route path="posts/:id" element={<PostArticle/>}/>
                 <Route path="*" element={<NotFoundPage/>}/>
             </Route>
         </Routes>
