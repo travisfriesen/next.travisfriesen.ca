@@ -1,4 +1,5 @@
 import {BrowserRouter, Route, Routes} from "react-router";
+import {ContactForm} from "@/components/ContactForm";
 import {Layout} from "@/components/Layout";
 import {AboutPage} from "@/pages/AboutPage";
 import {GroupPage} from "@/pages/GroupPage";
@@ -20,6 +21,7 @@ export const App = () => (
                 <Route path="skills/:slug" element={<SkillPage/>}/>
                 <Route path="posts" element={<PostIndex/>}/>
                 <Route path="posts/:id" element={<PostArticle/>}/>
+                <Route path="contact" element={<ContactForm/>}/>
                 <Route path="*" element={<NotFoundPage/>}/>
             </Route>
         </Routes>

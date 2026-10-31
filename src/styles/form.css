@@ -1,0 +1,48 @@
+/* Contact form and its result boxes. */
+.form { position: relative; max-width: 520px; }
+.fld { display: block; margin: 0 0 6px; font-size: var(--type-label-size); font-weight: var(--type-label-weight); }
+.inp {
+  display: block;
+  width: 100%;
+  margin: 0 0 20px;
+  padding: var(--space-3) 14px;
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-0);
+  background: var(--field);
+  color: var(--color-ink);
+  font-family: var(--font-text);
+  font-size: 17px;
+}
+.inp:focus { box-shadow: 4px 4px 0 var(--acc); }
+textarea.inp { resize: vertical; }
+.help { margin: -14px 0 20px; font-size: 14px; color: var(--color-ink-muted); }
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.turnstile {
+  min-height: 65px;
+  margin: 0 0 20px;
+}
+.turnstile-slot {
+  padding: var(--space-4);
+  border: var(--border-width) dashed var(--color-line);
+  font-size: 14px;
+  color: var(--color-ink-muted);
+}
+
+.result {
+  max-width: 520px;
+  padding: var(--space-6);
+  border: var(--border-width) solid var(--color-line);
+  box-shadow: var(--shadow-md);
+}
+.result.sent { background: var(--tint-green); }
+.result.error { background: var(--tint-orange); }
+.result h3 { margin: 0 0 6px; font-family: var(--font-text); font-stretch: 100%; font-size: 20px; letter-spacing: 0; }
+.result p { margin-bottom: var(--space-4); font-size: 17px; line-height: 1.5; }
