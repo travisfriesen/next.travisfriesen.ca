@@ -6,6 +6,9 @@ import mdx from "@mdx-js/rollup";
 import remarkFrontmatter from "remark-frontmatter";
 import remarkMdxFrontmatter from "remark-mdx-frontmatter";
 import rehypeShiki from "@shikijs/rehype";
+import {dropDrafts, validateFrontmatter, validateHomelab} from "./plugins/content.ts";
+
+const root = fileURLToPath(new URL(".", import.meta.url)).replace(/[\\/]$/, "");
 
 const gitHash = () => {
     try {
@@ -15,22 +18,27 @@ const gitHash = () => {
     }
 };
 
-export default defineConfig({
-    plugins: [
-        {
-            enforce: "pre",
-            ...mdx({
-                remarkPlugins: [remarkFrontmatter, remarkMdxFrontmatter],
-                rehypePlugins: [[rehypeShiki, {themes: {light: "github-dark"}, defaultColor: false}]],
-            }),
+export default defineConfig(({command}) => {
+    const production = command === "build";
+    return {
+        plugins: [
+            dropDrafts(production),
+            validateHomelab(),
+            {
+                enforce: "pre",
+                ...mdx({
+                    remarkPlugins: [remarkFrontmatter, remarkMdxFrontmatter, validateFrontmatter(root, production)],
+                    rehypePlugins: [[rehypeShiki, {themes: {light: "github-dark"}, defaultColor: false}]],
+                }),
+            },
+            react({include: /\.(mdx|js|jsx|ts|tsx)$/}),
+        ],
+        resolve: {
+            alias: {"@": fileURLToPath(new URL("./src", import.meta.url))},
         },
-        react({include: /\.(mdx|js|jsx|ts|tsx)$/}),
-    ],
-    resolve: {
-        alias: {"@": fileURLToPath(new URL("./src", import.meta.url))},
-    },
-    define: {
-        __BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 10)),
-        __GIT_HASH__: JSON.stringify(gitHash()),
-    },
+        define: {
+            __BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 10)),
+            __GIT_HASH__: JSON.stringify(gitHash()),
+        },
+    };
 });

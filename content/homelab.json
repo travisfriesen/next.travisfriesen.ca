@@ -1,0 +1,34 @@
+{
+  "gateway": {
+    "id": "gateway",
+    "label": "opnsense",
+    "note": "Firewall and router. Everything else sits behind it."
+  },
+  "zones": [
+    {"id": "storage", "label": "storage", "vlan": "VLAN [id]", "accent": "amber", "note": "Files and backups."},
+    {"id": "compute", "label": "proxmox", "vlan": "VLAN [id]", "accent": "blue", "note": "About 50 cores and 100+ GB of RAM across the cluster."},
+    {"id": "offsite", "label": "offsite", "vlan": "VLAN [id]", "accent": "green", "note": "A remote server, off-site."}
+  ],
+  "nodes": [
+    {"id": "nas", "label": "nas", "zone": "storage", "note": "More than 14 TB of storage.", "statusKey": "nas"},
+    {"id": "cp-1", "label": "cp-1", "zone": "compute", "statusKey": "cp-1"},
+    {"id": "cp-2", "label": "cp-2", "zone": "compute", "statusKey": "cp-2"},
+    {"id": "cp-3", "label": "cp-3", "zone": "compute", "statusKey": "cp-3"},
+    {"id": "w-1", "label": "w-1", "zone": "compute", "statusKey": "w-1"},
+    {"id": "w-2", "label": "w-2", "zone": "compute", "statusKey": "w-2"},
+    {"id": "w-3", "label": "w-3", "zone": "compute", "statusKey": "w-3"},
+    {"id": "w-4", "label": "w-4", "zone": "compute", "statusKey": "w-4"},
+    {"id": "w-5", "label": "w-5", "zone": "compute", "statusKey": "w-5"},
+    {"id": "remote", "label": "remote", "zone": "offsite", "note": "Off-site box.", "statusKey": "remote"}
+  ],
+  "links": [
+    {"from": "gateway", "to": "storage"},
+    {"from": "gateway", "to": "compute"},
+    {"from": "gateway", "to": "offsite"}
+  ],
+  "sample": {
+    "allUp": {},
+    "mixed": {"w-4": "degraded"},
+    "incident": {"w-4": "degraded", "nas": "down"}
+  }
+}

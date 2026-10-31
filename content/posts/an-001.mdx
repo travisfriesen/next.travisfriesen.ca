@@ -1,0 +1,80 @@
+---
+id: "AN-001"
+title: "Running high-availability Kubernetes at home with Flux"
+date: "[date]"
+abstract: "Three control-plane nodes, five workers and a GitOps loop. This note covers how the cluster is laid out and how Flux keeps it in step with a Git repository."
+tags: ["kubernetes", "flux", "cilium", "metallb"]
+draft: false
+applies: "kubeadm, Cilium, MetalLB, Flux"
+revision: 1
+---
+
+## Overview
+
+The cluster has three control-plane nodes and five workers. Cilium handles pod networking, MetalLB hands out addresses to services, and Flux keeps the cluster in step with a Git repository.
+
+The goal is simple. I want to be able to lose a machine, or a whole evening, and have the cluster come back to the state described in Git without me remembering what I did.
+
+<Figure caption="Figure 1. Node layout of the cluster.">
+  <ClusterDiagram />
+</Figure>
+
+## Why three control-plane nodes
+
+The control plane stores its state in etcd, which needs a majority of its members to agree before it accepts a write. With three members, the cluster keeps working when any one of them is down. With two, losing one stops everything, so two is no safer than one.
+
+Workers hold no cluster state. Losing a worker means its pods are rescheduled onto the others, which is why there are five of them and not three.
+
+## Syncing the cluster from Git
+
+A Flux Kustomization points at a path in the repository and applies whatever it finds there on a timer.
+
+```yaml
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: apps
+  namespace: flux-system
+spec:
+  interval: 10m
+  path: ./clusters/home/apps
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+```
+
+With `prune: true`, anything removed from the repository is removed from the cluster on the next sync. That keeps Git as the single source of truth, and it also means a deleted file is a deleted workload.
+
+To check on a sync, or to ask for one now instead of waiting for the interval:
+
+```bash
+flux get kustomizations
+flux reconcile kustomization apps --with-source
+```
+
+## What each part does
+
+<SpecTable
+  head={["Part", "Role", "Notes"]}
+  rows={[
+    ["Cilium", "Pod networking", "[Notes]"],
+    ["MetalLB", "Service addresses", "[Notes]"],
+    ["Flux", "GitOps", "Applies the repository on a timer and prunes what was removed."],
+  ]}
+/>
+
+## Failure behaviour
+
+<SpecTable
+  head={["Failure", "What happens", "What I do"]}
+  rows={[
+    ["One control-plane node down", "The API stays available, etcd keeps its majority.", "Fix it when convenient."],
+    ["Two control-plane nodes down", "The API stops accepting writes.", "Fix it now."],
+    ["One worker down", "Its pods are rescheduled onto the others.", "Fix it when convenient."],
+  ]}
+/>
+
+## Revision history
+
+<SpecTable head={["Revision", "Date", "Change"]} rows={[["1", "[date]", "First published"]]} />
