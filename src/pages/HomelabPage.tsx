@@ -13,9 +13,9 @@ export const HomelabPage = () => {
     return (
         <Panel file="content/homelab.json">
             <h2>homelab</h2>
-            <p className="sub">A Proxmox cluster at home, with Kubernetes on top.</p>
+            <p className="sub">A home lab running Kubernetes and Docker, managed as code.</p>
             <div className="prose">
-                <p>Three control-plane nodes and five workers run Cilium, MetalLB and Flux. CI runs on Forgejo with short-lived Vault tokens, and the infrastructure is described in OpenTofu and Ansible.</p>
+                <p>Servers at home and in the cloud run Kubernetes and Docker. Sign-in goes through Authentik (OIDC and LDAP), secrets live in Vault, and the infrastructure is described in Terraform and Ansible.</p>
             </div>
 
             <h3>Infrastructure</h3>
