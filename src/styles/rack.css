@@ -166,7 +166,9 @@
   .bay,
   .fly .bay,
   .fly .bay.tall { height: auto; min-height: 64px; }
-  .slab { min-height: 58px; padding-top: 8px; padding-bottom: 8px; }
+  .slab { height: auto; min-height: 58px; padding-top: 8px; padding-bottom: 8px; }
+  .bay { padding-top: 3px; padding-bottom: 3px; }
+  .fly .bay { min-height: 0; }
   .fly {
     position: static;
     width: auto;
