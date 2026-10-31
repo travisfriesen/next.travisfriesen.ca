@@ -12,13 +12,14 @@ export interface Device {
 
 const groupDevice = (id: Group["id"]): Device => {
     const group = groups.find((g) => g.id === id)!;
-    return {id, name: id, role: `${group.servers.length} servers`, to: `/${id}`, accent: group.accent, group};
+    return {id, name: id, role: `${group.servers.length} ${group.servers.length === 1 ? "server" : "servers"}`, to: `/${id}`, accent: group.accent, group};
 };
 
-/** Seven two-unit slabs fill a 14U rack, top to bottom. */
+/** Eight two-unit slabs fill a 16U rack, top to bottom. */
 export const devices: Device[] = [
     {id: "travis", name: "travis", role: "About", to: "/", accent: "orange"},
     groupDevice("work"),
+    groupDevice("education"),
     groupDevice("projects"),
     groupDevice("skills"),
     {id: "homelab", name: "homelab", role: "Infrastructure", to: "/homelab", accent: "orange"},

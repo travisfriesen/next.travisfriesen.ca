@@ -2,7 +2,7 @@ import {Link, useParams} from "react-router";
 import {Changelog} from "@/components/Changelog";
 import {Panel} from "@/components/Panel";
 import {mdxComponents} from "@/components/mdx";
-import {changelogFor, projects, resolveRef, skills, work, type Entry} from "@/content";
+import {changelogFor, education, projects, resolveRef, skills, work, type Entry} from "@/content";
 import {useDocumentTitle} from "@/hooks/useDocumentTitle";
 import {NotFoundPage} from "@/pages/NotFoundPage";
 
@@ -14,20 +14,20 @@ const useEntry = <T extends { title: string }>(entries: Entry<T>[]) => {
 };
 
 /** The pages below are the "servers" behind the child slabs: one per work, project or skill. */
-export const WorkPage = () => {
-    const entry = useEntry(work);
+export const WorkPage = ({kind}: { kind: "work" | "education" }) => {
+    const entry = useEntry(kind === "work" ? work : education);
     if (!entry) return <NotFoundPage what="server"/>;
     const {data, Body, slug} = entry;
 
     return (
-        <Panel file={`content/work/${slug}.mdx`}>
+        <Panel file={`content/${kind}/${slug}.mdx`}>
             <h2>{data.title}</h2>
             <p className="sub">{data.summary}</p>
             <p className="meta-line" style={{margin: "0 0 24px"}}>
                 {data.org} &middot; {data.start} to {data.end ?? "present"}
             </p>
             <div className="prose"><Body components={mdxComponents}/></div>
-            <Changelog entries={changelogFor("work", slug)}/>
+            <Changelog entries={changelogFor(kind, slug)}/>
         </Panel>
     );
 };

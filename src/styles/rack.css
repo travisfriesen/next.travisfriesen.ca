@@ -1,8 +1,11 @@
 /* Page shell, the rack, slabs and the flyout. */
 .wrap {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
   max-width: 1120px;
   margin: 0 auto;
-  padding: 0 28px var(--space-16);
+  padding: 0 28px 0;
 }
 
 .topnav {
@@ -30,14 +33,15 @@
 .topnav .lnk { font-size: 16px; font-weight: 500; }
 
 .shell {
+  flex: 1 0 auto;
   display: grid;
   grid-template-columns: 340px minmax(0, 1fr);
   column-gap: 40px;
-  align-items: start;
+  align-items: stretch;
   padding-top: 20px;
 }
 
-.rackwrap { position: relative; }
+.rackwrap { position: relative; align-self: start; }
 .rackrow { display: flex; gap: 10px; }
 
 .units {
@@ -160,7 +164,7 @@
 .fly .bay.tall { height: 88px; }
 
 @media (max-width: 860px) {
-  .wrap { padding: 0 16px var(--space-12); }
+  .wrap { padding: 0 16px 0; }
   .shell { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-8); }
   .units { display: none; }
   .bay,
@@ -187,7 +191,6 @@
   display: flex;
   flex-wrap: wrap;
   align-items: stretch;
-  margin-top: var(--space-12);
   background: var(--foot-bg);
   color: var(--foot-fg);
   border: var(--border-width) solid var(--color-line);
@@ -203,3 +206,18 @@
   font-weight: 500;
 }
 .foot .grow { flex: 1 1 320px; }
+
+/* The footer sits at the bottom of the screen: it pins there while long pages scroll,
+   and drops to the bottom of the page when the content is short. */
+.footwrap {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  margin-top: auto;
+  padding: var(--space-6) 8px 16px 0;
+  background: var(--color-paper);
+}
+
+@media (max-width: 860px), (max-height: 520px) {
+  .footwrap { position: static; }
+}

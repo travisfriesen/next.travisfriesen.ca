@@ -26,10 +26,11 @@ pnpm tokens       # regenerate src/styles/tokens.css from design/tokens.json
 content/
   profile.mdx        name, role, intro, links[]; body = About text
   work/*.mdx         title, org, role, start, end?, summary, order?
+  education/*.mdx    same fields as work
   projects/*.mdx     title, status (active|wip|shipped|archived), repo, summary, tags[], order?
   skills/*.mdx       title, items[], summary?, role?, usedIn[], order?
   posts/*.mdx        id (AN-001), title, date, abstract, tags[], draft, applies?, revision?
-  changelog/*.mdx    scope (work|project|homelab), ref?, date, subject, body?, kind
+  changelog/*.mdx    scope (work|education|project|homelab), ref?, date, subject, body?, kind
   homelab.json       gateway, zones[], nodes[], links[], sample
 ```
 

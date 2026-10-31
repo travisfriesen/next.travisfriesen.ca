@@ -16,7 +16,7 @@ export const AboutPage = () => {
             </div>
             <div className="prose"><Body components={mdxComponents}/></div>
             <p className="sub meta-line">
-                Every unit in the rack is a server. Hover over work, projects or skills to see what&apos;s inside.
+                Every unit in the rack is a server. Hover over work, education, projects or skills to see what&apos;s inside.
             </p>
         </Panel>
     );

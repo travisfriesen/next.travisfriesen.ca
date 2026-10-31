@@ -15,7 +15,9 @@ export const App = () => (
             <Route element={<Layout/>}>
                 <Route index element={<AboutPage/>}/>
                 <Route path="work" element={<GroupPage id="work"/>}/>
-                <Route path="work/:slug" element={<WorkPage/>}/>
+                <Route path="work/:slug" element={<WorkPage kind="work"/>}/>
+                <Route path="education" element={<GroupPage id="education"/>}/>
+                <Route path="education/:slug" element={<WorkPage kind="education"/>}/>
                 <Route path="projects" element={<GroupPage id="projects"/>}/>
                 <Route path="projects/:slug" element={<ProjectPage/>}/>
                 <Route path="skills" element={<GroupPage id="skills"/>}/>

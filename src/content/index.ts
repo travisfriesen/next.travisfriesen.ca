@@ -48,6 +48,7 @@ if (!profile) throw new Error("content/profile.mdx is missing");
 
 export {profile};
 export const work = load(import.meta.glob<MdxModule>("/content/work/*.mdx", {eager: true}), workSchema).sort(byOrder);
+export const education = load(import.meta.glob<MdxModule>("/content/education/*.mdx", {eager: true}), workSchema).sort(byOrder);
 export const projects = load(import.meta.glob<MdxModule>("/content/projects/*.mdx", {eager: true}), projectSchema).sort(byOrder);
 export const skills = load(import.meta.glob<MdxModule>("/content/skills/*.mdx", {eager: true}), skillSchema).sort(byOrder);
 export const posts = load(import.meta.glob<MdxModule>("/content/posts/*.mdx", {eager: true}), postSchema).sort((a, b) =>
@@ -81,7 +82,7 @@ export interface Server {
 }
 
 export interface Group {
-    id: "work" | "projects" | "skills";
+    id: "work" | "education" | "projects" | "skills";
     title: string;
     file: string;
     intro: string;
@@ -94,11 +95,25 @@ export const groups: Group[] = [
         id: "work",
         title: "Work",
         file: "content/work/",
-        intro: "Where I have worked and studied. Each one is a server with its own changelog.",
+        intro: "Where I have worked. Each one is a server with its own changelog.",
         accent: "blue",
         servers: work.map(({slug, data}) => ({
             slug,
             path: `/work/${slug}`,
+            title: data.title,
+            summary: data.summary,
+            subtitle: data.role || undefined,
+        })),
+    },
+    {
+        id: "education",
+        title: "Education",
+        file: "content/education/",
+        intro: "Where I study, and the student association I help run.",
+        accent: "blue",
+        servers: education.map(({slug, data}) => ({
+            slug,
+            path: `/education/${slug}`,
             title: data.title,
             summary: data.summary,
             subtitle: data.role || undefined,

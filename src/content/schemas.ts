@@ -54,7 +54,7 @@ export const changelogKinds = ["release", "fix", "incident", "counter", "planned
 
 export const changelogSchema = z
     .object({
-        scope: z.enum(["work", "project", "homelab"]),
+        scope: z.enum(["work", "education", "project", "homelab"]),
         ref: z.string().optional(),
         date: z.string().min(1),
         subject: z.string().min(1),
@@ -123,6 +123,7 @@ export const schemaForPath = (relativePath: string) => {
     const dir = relativePath.split("/")[0];
     const byDir = {
         work: workSchema,
+        education: workSchema,
         projects: projectSchema,
         skills: skillSchema,
         posts: postSchema,

@@ -3,7 +3,7 @@ import {Panel} from "@/components/Panel";
 import {groups} from "@/content";
 import {useDocumentTitle} from "@/hooks/useDocumentTitle";
 
-export const GroupPage = ({id}: { id: "work" | "projects" | "skills" }) => {
+export const GroupPage = ({id}: { id: "work" | "education" | "projects" | "skills" }) => {
     const group = groups.find((g) => g.id === id)!;
     useDocumentTitle(group.title);
 
