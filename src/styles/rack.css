@@ -129,6 +129,7 @@
 .led.up { background: var(--status-up); }
 .led.degraded { background: var(--status-degraded); }
 .led.down { background: var(--status-down); }
+.led.unknown { background: transparent; }
 
 .fly {
   position: absolute;
@@ -179,3 +180,24 @@
   .fly { animation: none; }
   .slab, .btn { transition: none; }
 }
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  margin-top: var(--space-12);
+  background: var(--foot-bg);
+  color: var(--foot-fg);
+  border: var(--border-width) solid var(--color-line);
+  box-shadow: 8px 8px 0 var(--color-orange);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.foot > div { display: flex; align-items: center; padding: 14px 20px; }
+.foot .mark {
+  background: var(--color-orange);
+  color: var(--on-orange);
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+.foot .grow { flex: 1 1 320px; }

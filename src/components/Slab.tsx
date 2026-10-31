@@ -19,7 +19,7 @@ export const Chevron = () => (
     </svg>
 );
 
-export const Leds = ({status}: { status?: "up" | "degraded" | "down" }) => (
+export const Leds = ({status}: { status?: "up" | "degraded" | "down" | "unknown" }) => (
     <span className="leds" aria-hidden="true">
         <span className={`led ${status ?? ""}`}/>
         <span className={`led ${status ?? ""}`}/>

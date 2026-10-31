@@ -11,6 +11,7 @@ import "@/styles/panel.css";
 import "@/styles/changelog.css";
 import "@/styles/posts.css";
 import "@/styles/form.css";
+import "@/styles/topology.css";
 import {App} from "@/App";
 
 createRoot(document.getElementById("root")!).render(

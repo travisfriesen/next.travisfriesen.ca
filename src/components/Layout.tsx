@@ -1,5 +1,6 @@
 import {useEffect} from "react";
 import {Link, Outlet, useLocation} from "react-router";
+import {Footer} from "@/components/Footer";
 import {Rack} from "@/components/Rack";
 import {ThemeToggle} from "@/components/ThemeToggle";
 import {profile} from "@/content";
@@ -28,6 +29,7 @@ export const Layout = () => {
                 <Rack/>
                 <Outlet/>
             </div>
+            <Footer/>
         </div>
     );
 };

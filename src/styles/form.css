@@ -42,7 +42,7 @@ textarea.inp { resize: vertical; }
   border: var(--border-width) solid var(--color-line);
   box-shadow: var(--shadow-md);
 }
-.result.sent { background: var(--tint-green); }
-.result.error { background: var(--tint-orange); }
+.result.sent { background: var(--color-tint-green); }
+.result.error { background: var(--color-tint-orange); }
 .result h3 { margin: 0 0 6px; font-family: var(--font-text); font-stretch: 100%; font-size: 20px; letter-spacing: 0; }
 .result p { margin-bottom: var(--space-4); font-size: 17px; line-height: 1.5; }

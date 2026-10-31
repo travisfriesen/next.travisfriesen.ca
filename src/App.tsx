@@ -5,6 +5,7 @@ import {AboutPage} from "@/pages/AboutPage";
 import {GroupPage} from "@/pages/GroupPage";
 import {PostArticle} from "@/components/PostArticle";
 import {PostIndex} from "@/components/PostIndex";
+import {HomelabPage} from "@/pages/HomelabPage";
 import {NotFoundPage} from "@/pages/NotFoundPage";
 import {ProjectPage, SkillPage, WorkPage} from "@/pages/ServerPage";
 
@@ -19,6 +20,7 @@ export const App = () => (
                 <Route path="projects/:slug" element={<ProjectPage/>}/>
                 <Route path="skills" element={<GroupPage id="skills"/>}/>
                 <Route path="skills/:slug" element={<SkillPage/>}/>
+                <Route path="homelab" element={<HomelabPage/>}/>
                 <Route path="posts" element={<PostIndex/>}/>
                 <Route path="posts/:id" element={<PostArticle/>}/>
                 <Route path="contact" element={<ContactForm/>}/>
