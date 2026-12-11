@@ -67,6 +67,8 @@ const commands: Record<string, () => string> = {
 export const Console = () => {
     const navigate = useNavigate();
     const [cmd, setCmd] = useState("");
+    const [pos, setPos] = useState(0);
+    const [focused, setFocused] = useState(false);
     const [log, setLog] = useState<Line[]>([{text: "Tesserae console. Type help.", color: "var(--mute)"}]);
     const logEl = useRef<HTMLDivElement>(null);
 
@@ -75,10 +77,13 @@ export const Console = () => {
         requestAnimationFrame(() => logEl.current?.scrollTo(0, logEl.current.scrollHeight));
     };
 
+    const sync = (e: {currentTarget: HTMLInputElement}) => setPos(e.currentTarget.selectionStart ?? e.currentTarget.value.length);
+
     const run = (raw: string) => {
         const c = raw.trim().toLowerCase().replace(/\s+/g, " ");
         if (!c) return;
         setCmd("");
+        setPos(0);
         if (c === "clear") return setLog([]);
         if (c === "work" || c === "projects" || c === "blog") return void navigate(`/${c}`);
         const echo = {text: `travis > ${c}`, color: "var(--verd-text)"};
@@ -99,9 +104,16 @@ export const Console = () => {
             </div>
             <div className="prompt">
                 <span style={{color: "var(--verd-text)"}}>travis &gt;</span>
-                <input aria-label="Console command" value={cmd} autoComplete="off" spellCheck={false}
-                       onChange={(e) => setCmd(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); run(cmd); } }}/>
-                <span className="caret" aria-hidden="true" style={{width: 10, height: 20, background: "var(--gold)"}}/>
+                <div className="field">
+                    <div className="mirror" aria-hidden="true">
+                        {cmd.slice(0, pos)}<span className="caret" style={{visibility: focused ? "visible" : "hidden"}}/>{cmd.slice(pos)}
+                    </div>
+                    <input aria-label="Console command" value={cmd} autoComplete="off" spellCheck={false}
+                           onChange={(e) => { setCmd(e.target.value); setPos(e.target.selectionStart ?? e.target.value.length); }}
+                           onSelect={sync} onKeyUp={sync} onClick={sync}
+                           onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
+                           onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); run(cmd); } }}/>
+                </div>
             </div>
         </div>
     );

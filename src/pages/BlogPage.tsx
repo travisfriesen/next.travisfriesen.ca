@@ -29,7 +29,7 @@ export const BlogPage = () => {
                             <p style={{maxWidth: "56ch"}}>{latest.data.abstract}</p>
                             <span style={{marginTop: 8, color: "var(--gold)", textDecoration: "underline"}}>Read the post</span>
                         </div>
-                        <div aria-hidden="true" style={{minHeight: 180, backgroundColor: "var(--night2)", imageRendering: "pixelated",
+                        <div aria-hidden="true" className="latestimg" style={{minHeight: 180, backgroundColor: "var(--night2)", imageRendering: "pixelated",
                             backgroundImage: `url(/sky/${t}-space.png)`, backgroundPosition: "-2916px -2340px", backgroundSize: "7680px 2624px"}}/>
                     </Link>
                 )}
