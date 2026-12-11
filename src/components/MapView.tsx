@@ -1,6 +1,7 @@
 import {useRef, type KeyboardEvent, type PointerEvent} from "react";
 import {camTransform, fitZoom, world, type MapKind} from "@/lib/camera";
 import type {Tile} from "@/lib/tiles";
+import {motionPaused} from "@/lib/motion";
 import {useMaps} from "@/state/maps";
 
 export interface Pin {id: string; lx: number; ly: number; label: string; aria: string; selected: boolean; onPick: () => void}
@@ -18,7 +19,6 @@ interface Props {
     ariaLabel: string;
 }
 
-const reducedMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** A pannable, zoomable tile map. Its camera lives in MapsProvider so the sky behind it can follow. */
 export const MapView = ({kind, id, tiles, pins, labels, num, title, lede, ariaLabel}: Props) => {
@@ -66,7 +66,7 @@ export const MapView = ({kind, id, tiles, pins, labels, num, title, lede, ariaLa
         maps.setCam(kind, {x: cam.x + m[0], y: cam.y + m[1], z: cam.z * m[2]});
     };
     const zoom = (f: number) => () => maps.setCam(kind, {...cam, z: cam.z * f});
-    const transition = maps.dragging || reducedMotion() ? "none" : "transform 480ms steps(8, end)";
+    const transition = maps.dragging || motionPaused() ? "none" : "transform 480ms steps(8, end)";
 
     return (
         <>

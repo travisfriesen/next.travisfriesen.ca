@@ -40,7 +40,10 @@ export const skyXf = (h: Hero, vw: number, map?: Cam): Xf => {
         const vh = mapHeight(vw);
         return {tx: vw / 2 - map.x * map.z - map.z * o[0] * 16, ty: vh / 2 - map.y * map.z - map.z * o[1] * 16, z: map.z};
     }
-    return {tx: vw / 2 - (o[0] + 45) * 16, ty: -o[1] * 16, z: 1};
+    // Home is centred on its region; zoom in on wide screens so the sky always reaches both edges.
+    const z = h === "home" ? Math.max(1, vw / 1568) : 1;
+    const tx = Math.max(vw - SKY_W * z, Math.min(0, vw / 2 - (o[0] + 45) * 16 * z));
+    return {tx, ty: -o[1] * 16 * z, z};
 };
 
 /** The pulled-back camera the swoop passes through, centred between the two pages. */

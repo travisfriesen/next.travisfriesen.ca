@@ -2,11 +2,13 @@ import {useEffect, useRef, useState, type CSSProperties} from "react";
 import {Routes, useLocation, type Location} from "react-router";
 import {Footer} from "@/components/Footer";
 import {Hero} from "@/components/Hero";
+import {MotionToggle} from "@/components/MotionToggle";
 import {TopBar} from "@/components/TopBar";
 import {
     freshCam, heroHeight, midXf, skyXf,
     type Hero as HeroKey, type MapKind, type Xf,
 } from "@/lib/camera";
+import {motionPaused} from "@/lib/motion";
 import {useMaps} from "@/state/maps";
 import type {ReactNode} from "react";
 
@@ -15,7 +17,6 @@ type Phase = "idle" | "out" | "in0" | "in1";
 export const heroOf = (pathname: string): HeroKey =>
     pathname === "/" ? "home" : pathname.startsWith("/work") ? "work" : pathname.startsWith("/projects") ? "projects" : "blog";
 
-const reduced = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
  * Owns the shared sky and the page swoop. The route shown lags the URL during a swoop:
@@ -46,7 +47,7 @@ export const Shell = ({children}: {children: ReactNode}) => {
             if (!location.hash) window.scrollTo(0, 0);
             setShown(location);
         };
-        if (reduced() || from === to) {
+        if (motionPaused() || from === to) {
             resetCams();
             land();
             setPhase("idle");
@@ -73,7 +74,7 @@ export const Shell = ({children}: {children: ReactNode}) => {
     const hero = heroOf(shown.pathname);
     const swoop = phase !== "idle" && mid !== null;
     const xf = swoop && (phase === "out" || phase === "in0") ? mid : camFor(hero);
-    const xfTransition = reduced() ? "none"
+    const xfTransition = motionPaused() ? "none"
         : phase === "out" ? "transform 560ms cubic-bezier(.5,0,.35,1)"
         : phase === "in0" ? "none"
         : phase === "in1" ? "transform 900ms cubic-bezier(.2,.8,.15,1)"
@@ -96,6 +97,7 @@ export const Shell = ({children}: {children: ReactNode}) => {
                 <Routes location={shown}>{children}</Routes>
             </div>
             <Footer/>
+            <MotionToggle/>
         </div>
     );
 };

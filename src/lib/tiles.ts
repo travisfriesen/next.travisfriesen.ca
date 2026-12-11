@@ -90,7 +90,7 @@ export const buildProj = (d: ProjData, th: ThemeName): ProjMap => {
     const planets: ProjMap["planets"] = [], systems: Box[] = [];
     const angles = [-2.5, 0.45, -1.0, 2.2, -0.2, 1.4];
     d.systems.forEach((s) => {
-        const cx = s.at[0] + 0.5, cy = s.at[1] + 0.5, SR = 4.4;
+        const cx = s.at[0] + 0.5, cy = s.at[1] + 0.5, SR = 5.4;
         const list = d.projects.filter((p) => p.system === s.id).sort((a, b) => a.order - b.order);
         let rmax = 6;
         list.forEach((p, k) => {
@@ -99,17 +99,17 @@ export const buildProj = (d: ProjData, th: ThemeName): ProjMap => {
             for (let i = 0; i < n; i++) {
                 const t = (2 * Math.PI * i) / n;
                 cv.put(Math.floor(cx + r * Math.cos(t)), Math.floor(cy + ry * Math.sin(t)),
-                    i % dotEvery === 0 ? (light ? "#F2C95F" : "#D99A2B") : (light ? "#C9B8E6" : "#55306F"), 1);
+                    i % dotEvery === 0 ? (light ? "#C98A10" : "#F3E6C8") : (light ? "#8E6FC4" : "#9A6BD0"), 1);
             }
             const a = angles[k % angles.length]!;
             planets.push({p, sx: s.at[0], sy: s.at[1], x: cx + r * Math.cos(a), y: cy + ry * Math.sin(a)});
         });
-        for (let y = Math.floor(cy - 10); y <= cy + 10; y++) for (let x = Math.floor(cx - 10); x <= cx + 10; x++) {
+        for (let y = Math.floor(cy - 13); y <= cy + 13; y++) for (let x = Math.floor(cx - 13); x <= cx + 13; x++) {
             const dd = Math.hypot(x + 0.5 - cx, y + 0.5 - cy);
             if (dd < SR) cv.put(x, y, dither(1 - 0.35 * Math.pow(dd / SR, 2) + 0.08 * Math.cos(x * 2.3 + y * 1.7), SUN(th), x, y), 3);
-            else if (dd < SR + 4) {
-                const g = 0.6 * Math.pow(1 - (dd - SR) / 4, 2);
-                if (g > 0.06) cv.put(x, y, dither(g, GLOW(th).slice(0, 5), x, y), 0);
+            else if (dd < SR + 7) {
+                const g = 0.95 * Math.pow(1 - (dd - SR) / 7, 1.5);
+                if (g > 0.06) cv.put(x, y, dither(g, GLOW(th), x, y), 0);
             }
         }
         systems.push({
@@ -118,13 +118,13 @@ export const buildProj = (d: ProjData, th: ThemeName): ProjMap => {
         });
     });
     planets.forEach((pl) => {
-        const pr = 2.7;
-        for (let y = Math.floor(pl.y - 4); y <= pl.y + 4; y++) for (let x = Math.floor(pl.x - 4); x <= pl.x + 4; x++) {
+        const pr = 3.5;
+        for (let y = Math.floor(pl.y - 5); y <= pl.y + 5; y++) for (let x = Math.floor(pl.x - 5); x <= pl.x + 5; x++) {
             const nx = (x + 0.5 - pl.x) / pr, ny = (y + 0.5 - pl.y) / pr, q = nx * nx + ny * ny;
             if (q >= 1) continue;
             const nz = Math.sqrt(1 - q), lx = pl.sx - pl.x, ly = pl.sy - pl.y, ln = Math.hypot(lx, ly, 8);
             const lam = Math.max(0, (nx * lx + ny * ly + nz * 8) / ln);
-            cv.put(x, y, dither(0.08 + 0.8 * Math.pow(lam, 1.2), R, x, y), 4);
+            cv.put(x, y, dither(0.3 + 0.75 * Math.pow(lam, 1.0), R, x, y), 4);
         }
     });
     return {W: 192, H: 80, tiles: cv.out(), planets, systems};

@@ -2,6 +2,7 @@ import {useState} from "react";
 import {Link} from "react-router";
 import {SecHead} from "@/components/ui";
 import {posts} from "@/content";
+import {site} from "@/content/site";
 import {useDocumentTitle} from "@/hooks/useDocumentTitle";
 import {useTheme} from "@/hooks/useTheme";
 
@@ -17,8 +18,8 @@ export const BlogPage = () => {
     return (
         <main className="pad page" style={{gap: 64, paddingTop: 64}}>
             <section aria-labelledby="h-blog">
-                <SecHead num="Α" title="Writing" id="h-blog" as="h1"
-                         lede="Notes from the lab, the degree and whatever I am building. Plain, specific and occasionally long."/>
+                <SecHead num="Α" title={site.pages.blog.title} id="h-blog" as="h1"
+                         lede={site.pages.blog.lede}/>
                 {latest && (
                     <Link className="card g2" to={`/blog/${latest.data.id.toLowerCase()}`}
                           style={{gridTemplateColumns: "minmax(0,2fr) minmax(0,1fr)", gap: 32, textDecoration: "none", color: "var(--ink)"}}>

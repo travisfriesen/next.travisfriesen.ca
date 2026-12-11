@@ -1,0 +1,35 @@
+{
+  "hero": {
+    "eyebrow": "Computer science · University of Manitoba",
+    "intro": "I'm a computer science student who builds for the web and runs a small homelab called Olympus. This site is where the work lives, laid out tile by tile.",
+    "primary": {"label": "See the work", "to": "/projects"},
+    "secondary": {"label": "Read the blog", "to": "/blog"}
+  },
+  "about": {
+    "title": "About",
+    "cards": [
+      {"label": "Studying", "title": "Computer science", "text": "At the University of Manitoba, with a philosophy minor. President of the Computer Science Students Association."},
+      {"label": "Running", "title": "Olympus homelab", "text": "A high-availability Kubernetes cluster kept in step with Git, with a live portal at", "link": {"label": "infrastructure.travisfriesen.ca", "href": "https://infrastructure.travisfriesen.ca"}},
+      {"label": "Building", "title": "TessellatePOS", "text": "A modular point-of-sale platform with a shared SDK across web, mobile and backend."}
+    ]
+  },
+  "selected": {"title": "Selected work", "lede": "Each project gets its own tile icon on the same 8 × 8 grid.", "linkLabel": "See every project on the orrery"},
+  "toolkit": {"title": "Toolkit", "lede": "Laid like a floor: the foundation at the bottom, specialities on top."},
+  "path": {
+    "title": "The path so far",
+    "lede": "Four stops, in order. Press the button to walk it.",
+    "linkLabel": "See the full work history",
+    "stops": [
+      {"when": "2023", "name": "University of Manitoba", "what": "Started computer science and joined the CSSA council."},
+      {"when": "2025", "name": "RBC, quality engineering", "what": "Moved 30+ APIs from Jenkins to GitHub Actions."},
+      {"when": "2025", "name": "CSSA president", "what": "Took over leading the council and its events."},
+      {"when": "2026", "name": "RBC, software development", "what": "Built container platform tooling and a codebase analysis pipeline."}
+    ]
+  },
+  "contact": {"title": "Say hello", "lede": "Send a note through the form. If you haven't heard back in a few days, a follow-up is welcome."},
+  "pages": {
+    "work": {"title": "Work history", "lede": "Each star is a stop, joined in date order. Click one to zoom in.", "alt": "Work history star map."},
+    "projects": {"title": "Projects", "lede": "Each category is a solar system. Click a sun or a planet.", "alt": "Project orreries, one per category."},
+    "blog": {"title": "Writing", "lede": "Notes from the lab, the degree and whatever I am building. Plain, specific and occasionally long."}
+  }
+}
