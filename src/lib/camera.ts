@@ -15,7 +15,8 @@ export const heroHeight = (h: Hero, vw: number) => ({home: 640, work: mapHeight(
 export const world = (k: MapKind) => ({WW: MAP_TILES[k].W * 16, WH: MAP_TILES[k].H * 16});
 export const fitZoom = (k: MapKind, vw: number) => {
     const {WW, WH} = world(k);
-    return Math.ceil(Math.max(vw / WW, mapHeight(vw) / WH) * 16) / 16;
+    // The work map opens pulled out a quarter past "cover", so the stars sit further apart on the sky behind it.
+    return Math.ceil(Math.max(vw / WW, mapHeight(vw) / WH) * (k === "work" ? 0.75 : 1) * 16) / 16;
 };
 /** Zoom in whole 1/16 steps so the 16px tile pitch and 2px grout stay whole device pixels. */
 const snap = (z: number) => Math.round(z * 16) / 16;
