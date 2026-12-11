@@ -49,9 +49,10 @@ export const skyXf = (h: Hero, vw: number, map?: Cam): Xf => {
         return {tx: vw / 2 - 3892 * z, ty: heroHeight("home", vw) / 2 - 420 * z, z};
     }
     if (h === "blog") {
-        // The writing page sits pulled back, one tile above the comet's row so the frame stays inside the canvas.
-        const z = 12 / 16;
-        return {tx: vw / 2 - (o[0] + 45) * 16 * z, ty: -(o[1] - 1) * 16 * z, z};
+        // The writing page sits well pulled back, centred on the comet and kept inside the canvas.
+        const z = (vw < 700 ? 6 : 9) / 16, hh = heroHeight("blog", vw);
+        const top = Math.max(0, Math.min(SKY_H - hh / z, 2390 - hh / (2 * z)));
+        return {tx: Math.max(vw - SKY_W * z, Math.min(0, vw / 2 - 3760 * z)), ty: -top * z, z};
     }
     return {tx: vw / 2 - (o[0] + 45) * 16, ty: -o[1] * 16, z: 1};
 };
