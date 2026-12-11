@@ -10,7 +10,7 @@ const OFF: Record<Hero, [number, number]> = {home: [180, 4], work: [300, 4], pro
 export const MAP_TILES: Record<MapKind, {W: number; H: number}> = {work: {W: 160, H: 64}, projects: {W: 192, H: 80}};
 
 export const mapHeight = (vw: number) => Math.round(Math.max(340, Math.min(560, vw * 0.36)));
-export const heroHeight = (h: Hero, vw: number) => ({home: vw < 700 ? 780 : 640, work: mapHeight(vw), projects: mapHeight(vw), blog: 220})[h];
+export const heroHeight = (h: Hero, vw: number) => ({home: vw < 900 ? 260 : 640, work: mapHeight(vw), projects: mapHeight(vw), blog: 220})[h];
 
 export const world = (k: MapKind) => ({WW: MAP_TILES[k].W * 16, WH: MAP_TILES[k].H * 16});
 export const fitZoom = (k: MapKind, vw: number) => {
@@ -42,6 +42,11 @@ export const skyXf = (h: Hero, vw: number, map?: Cam): Xf => {
     if (map) {
         const vh = mapHeight(vw);
         return {tx: vw / 2 - map.x * map.z - map.z * o[0] * 16, ty: vh / 2 - map.y * map.z - map.z * o[1] * 16, z: map.z};
+    }
+    if (h === "home" && vw < 900) {
+        // Narrow screens: a banner centred on the ringed planet (at about 3892, 420 on the canvas), small enough to fit.
+        const z = 7 / 16;
+        return {tx: vw / 2 - 3892 * z, ty: heroHeight("home", vw) / 2 - 420 * z, z};
     }
     return {tx: vw / 2 - (o[0] + 45) * 16, ty: -o[1] * 16, z: 1};
 };

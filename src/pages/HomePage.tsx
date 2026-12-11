@@ -2,6 +2,7 @@ import {useState} from "react";
 import {Link} from "react-router";
 import {ContactForm} from "@/components/ContactForm";
 import {Console} from "@/components/Console";
+import {HomeIntro} from "@/components/Hero";
 import {SecHead, Tags} from "@/components/ui";
 import {profile, skills} from "@/content";
 import {site} from "@/content/site";
@@ -26,6 +27,7 @@ export const HomePage = () => {
 
     return (
         <main className="pad page home">
+            <section className="home-intro-m" aria-label="Introduction"><HomeIntro/></section>
             <section id="about" aria-labelledby="h-about">
                 <SecHead num="α" title={site.about.title} id="h-about" lede={profile.data.intro}/>
                 <div className="g3">

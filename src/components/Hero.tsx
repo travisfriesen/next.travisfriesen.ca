@@ -15,8 +15,9 @@ interface Props {
 }
 
 
-const HomeHero = () => (
-    <div className="home-hero pad">
+/** The home intro. Wide screens lay it over the sky; narrow ones show the sky as a banner and set it below (see .home-intro-m). */
+export const HomeIntro = () => (
+    <>
         <p className="eyebrow">{site.hero.eyebrow}</p>
         <h1 className="wm">Travis<br/>Friesen</h1>
         <p style={{margin: "24px 0 0", maxWidth: "30em"}}>{site.hero.intro}</p>
@@ -24,8 +25,10 @@ const HomeHero = () => (
             <Link className="btn bp" to={site.hero.primary.to}>{site.hero.primary.label}</Link>
             <Link className="btn bs" to={site.hero.secondary.to}>{site.hero.secondary.label}</Link>
         </div>
-    </div>
+    </>
 );
+
+const HomeHero = () => <div className="home-hero pad"><HomeIntro/></div>;
 
 /** A window onto the one shared sky. The camera is set by the page; the page content sits on top. */
 export const Hero = ({hero, xf, xfTransition, content}: Props) => {
