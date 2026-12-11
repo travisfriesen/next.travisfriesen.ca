@@ -15,7 +15,7 @@ export const WorkHero = () => {
         aria: `${clusterName(r.cluster)}: ${r.short ?? r.title}`, selected: r.id === sel,
         onPick: () => {
             maps.patch("work", {sel: r.id});
-            maps.focusAt("work", (x + 0.5) * 16, (y + 0.5) * 16, 1.7);
+            maps.focusAt("work", (x + 0.5) * 16, (y + 0.5) * 16, 1.3);
             document.getElementById("wmap")?.focus({preventScroll: true});
         },
     }));

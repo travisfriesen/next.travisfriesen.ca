@@ -38,7 +38,7 @@ export const MapsProvider = ({children}: {children: ReactNode}) => {
         filter: (k) => slots[k].filter,
         focusAt: (k, x, y, z) => setCam(k, {x, y, z}),
         frameBox: (k, b) => {
-            const z = Math.min(1.5, Math.min(vw / ((b.x1 - b.x0) * 16), mapHeight(vw) / ((b.y1 - b.y0) * 16)));
+            const z = Math.min(k === "work" ? 1.125 : 1.5, Math.min(vw / ((b.x1 - b.x0) * 16), mapHeight(vw) / ((b.y1 - b.y0) * 16)));
             setCam(k, {x: ((b.x0 + b.x1) / 2) * 16, y: ((b.y0 + b.y1) / 2) * 16, z});
         },
         reset: (k) => patch(k, {cam: clampCam(k, vw, freshCam(k, vw)), filter: "all"}),
