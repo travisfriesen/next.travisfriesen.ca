@@ -4,8 +4,7 @@ import type {Tile} from "@/lib/tiles";
 import {motionPaused} from "@/lib/motion";
 import {useMaps} from "@/state/maps";
 
-export interface Pin {id: string; lx: number; ly: number; label: string; aria: string; selected: boolean; onPick: () => void;
-    callout?: {meta: string; links: {label: string; href: string}[]}}
+export interface Pin {id: string; lx: number; ly: number; label: string; aria: string; selected: boolean; onPick: () => void}
 export interface MapLabel {key: string; name: string; lx: number; ly: number; aria?: string; onPick?: () => void}
 
 interface Props {
@@ -107,13 +106,6 @@ export const MapView = ({kind, id, tiles, pins, labels, num, title, lede, ariaLa
                             <span className="pinlabel" aria-hidden="true"
                                   style={{left: p.lx, top: p.ly, color: p.selected ? "var(--gold)" : "var(--ink)",
                                       transform: `translate(-50%, 0) scale(${inv}) translateY(30px)`}}>{p.label}</span>
-                            {p.selected && p.callout && (
-                                <span className="callout" style={{left: p.lx, top: p.ly, transform: `translate(-50%, 0) scale(${inv}) translateY(66px)`}}
-                                      onPointerDown={(e) => e.stopPropagation()}>
-                                    <span className="mute">{p.callout.meta}</span>
-                                    {p.callout.links.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label}</a>)}
-                                </span>
-                            )}
                         </span>
                     ))}
                 </div>
