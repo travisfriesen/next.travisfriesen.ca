@@ -186,3 +186,6 @@ textarea.inp{padding:10px 12px;resize:vertical}
 .fr.ac{fill:var(--gold)}.fr.wk{fill:var(--deep)}
 .ft{font:14px "Departure Mono",monospace}.ft.dk{fill:var(--onaccent)}.ft.lt{fill:var(--ink)}
 .prose pre{background:#15111A;color:#EADFC8}
+.more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--gold)}
+.more summary:hover{color:var(--cream)}
+.more[open] summary{margin-bottom:8px}

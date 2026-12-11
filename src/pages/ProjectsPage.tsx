@@ -91,6 +91,13 @@ export const ProjectsPage = () => {
                             <p className="mute">{[p.year, systemName(p.system)].filter(Boolean).join(" · ")}</p>
                             <p>{p.summary}</p>
                             <Tags items={p.stack}/>
+                            {p.entry && (
+                                <details className="more">
+                                    <summary>What I built</summary>
+                                    <div className="prose"><p.entry.Body components={mdxComponents}/></div>
+                                </details>
+                            )}
+                            {p.links.length > 0 && <ProjectLinks p={p}/>}
                             <button type="button" className="btn bs" style={{marginTop: "auto", alignSelf: "flex-start"}}
                                     onClick={() => { focus(p); window.scrollTo(0, 0); }}>Find it in orbit</button>
                         </article>
