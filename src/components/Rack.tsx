@@ -2,6 +2,7 @@ import {useState, type FocusEvent, type KeyboardEvent} from "react";
 import {useLocation} from "react-router";
 import {Flyout} from "@/components/Flyout";
 import {Chevron, Leds, Slab} from "@/components/Slab";
+import {toggleServer, usePower} from "@/hooks/usePower";
 import {useStatus} from "@/hooks/useStatus";
 import {useMediaQuery} from "@/hooks/useMediaQuery";
 import {RACK_UNITS, devices, sectionOf} from "@/rack";
@@ -13,6 +14,7 @@ export const Rack = () => {
     const [open, setOpen] = useState<{id: string; path: string} | null>(null);
     const section = sectionOf(pathname);
     const {overall} = useStatus();
+    const off = usePower();
     const openId = open?.path === pathname ? open.id : null;
 
     const close = (id: string) => setOpen((current) => (current?.id === id ? null : current));
@@ -29,6 +31,8 @@ export const Rack = () => {
                         const here = section === device.id;
                         const exact = pathname === device.to || (device.to === "/" && pathname === "/");
                         const state = !here ? undefined : group && !exact ? "kin" : "on";
+                        const running = group?.servers.filter((server) => !off.has(server.path)).length;
+                        const role = group ? (running === 0 ? "all offline" : `${running} ${running === 1 ? "server" : "servers"}`) : device.role;
                         const showFlyout = !!group && (compact ? here : openId === device.id);
 
                         return (
@@ -48,16 +52,17 @@ export const Rack = () => {
                                 <Slab
                                     to={device.to}
                                     name={device.name}
-                                    subtitle={device.role}
+                                    subtitle={role}
+                                    off={off.has(device.to)}
                                     accent={device.accent}
                                     state={state}
                                     trailing={
                                         group ? <Chevron/> : device.id === "homelab" ? (
                                             <>
-                                                <Leds status={overall}/>
+                                                <Leds status={overall} off={off.has(device.to)} onToggle={() => toggleServer(device.to)}/>
                                                 <span className="sr-only">status: {overall}</span>
                                             </>
-                                        ) : <Leds/>
+                                        ) : <Leds off={off.has(device.to)} onToggle={() => toggleServer(device.to)}/>
                                     }
                                 />
                                 {group && showFlyout && <Flyout group={group} pathname={pathname}/>}

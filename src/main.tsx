@@ -12,6 +12,7 @@ import "@/styles/changelog.css";
 import "@/styles/posts.css";
 import "@/styles/form.css";
 import "@/styles/topology.css";
+import "@/styles/terminal.css";
 import {App} from "@/App";
 
 createRoot(document.getElementById("root")!).render(

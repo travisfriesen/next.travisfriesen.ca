@@ -10,6 +10,8 @@ interface SlabProps {
     /** "on" is the page you are on. "kin" is the group that contains it. */
     state?: "on" | "kin";
     trailing: ReactNode;
+    /** Switched off by the visitor. */
+    off?: boolean;
 }
 
 export const Chevron = () => (
@@ -19,17 +21,36 @@ export const Chevron = () => (
     </svg>
 );
 
-export const Leds = ({status}: { status?: "up" | "degraded" | "down" | "unknown" }) => (
-    <span className="leds" aria-hidden="true">
-        <span className={`led ${status ?? ""}`}/>
-        <span className={`led ${status ?? ""}`}/>
-    </span>
-);
+interface LedsProps {
+    status?: "up" | "degraded" | "down" | "unknown";
+    off?: boolean;
+    /** Makes the lights a hidden power switch. */
+    onToggle?: () => void;
+}
 
-export const Slab = ({to, name, subtitle, accent, state, trailing}: SlabProps) => (
+export const Leds = ({status, off, onToggle}: LedsProps) => {
+    const light = `led ${off ? "off" : (status ?? "")}`;
+    return (
+        <span
+            className={`leds${onToggle ? " switch" : ""}`}
+            aria-hidden="true"
+            onClick={onToggle && ((event) => {
+                // The lights sit inside the slab's link, so keep the click from navigating.
+                event.preventDefault();
+                event.stopPropagation();
+                onToggle();
+            })}
+        >
+            <span className={light}/>
+            <span className={light}/>
+        </span>
+    );
+};
+
+export const Slab = ({to, name, subtitle, accent, state, trailing, off}: SlabProps) => (
     <Link
         to={to}
-        className={`slab acc-${accent}${state ? ` ${state}` : ""}`}
+        className={`slab acc-${accent}${state ? ` ${state}` : ""}${off ? " off" : ""}`}
         aria-current={state === "on" ? "page" : undefined}
     >
         <span>

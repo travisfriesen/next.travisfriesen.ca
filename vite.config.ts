@@ -20,16 +20,21 @@ const gitHash = () => {
 
 export default defineConfig(({command}) => {
     const production = command === "build";
+    const mdxPlugin = mdx({
+        remarkPlugins: [remarkFrontmatter, remarkMdxFrontmatter, validateFrontmatter(root, production)],
+        rehypePlugins: [[rehypeShiki, {themes: {light: "github-dark"}, defaultColor: false}]],
+    });
     return {
         plugins: [
             dropDrafts(production),
             validateHomelab(),
             {
+                ...mdxPlugin,
                 enforce: "pre",
-                ...mdx({
-                    remarkPlugins: [remarkFrontmatter, remarkMdxFrontmatter, validateFrontmatter(root, production)],
-                    rehypePlugins: [[rehypeShiki, {themes: {light: "github-dark"}, defaultColor: false}]],
-                }),
+                // The terminal reads the plain text of each page with ?raw, which MDX must leave alone.
+                transform(this: unknown, code: string, id: string) {
+                    return id.endsWith("?raw") ? undefined : mdxPlugin.transform.call(this, code, id);
+                },
             },
             react({include: /\.(mdx|js|jsx|ts|tsx)$/}),
         ],

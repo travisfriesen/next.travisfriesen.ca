@@ -1,5 +1,6 @@
 import {Leds, Slab} from "@/components/Slab";
 import type {Group} from "@/content";
+import {toggleServer, usePower} from "@/hooks/usePower";
 
 interface FlyoutProps {
     group: Group;
@@ -7,7 +8,9 @@ interface FlyoutProps {
 }
 
 /** A small rack of child slabs. Floats beside the main rack on wide screens, expands inline on narrow ones. */
-export const Flyout = ({group, pathname}: FlyoutProps) => (
+export const Flyout = ({group, pathname}: FlyoutProps) => {
+    const off = usePower();
+    return (
     <div className="fly">
         <nav className="flyrack" aria-label={`${group.title} servers`}>
             <div className="flyhd">{group.id}, {group.servers.length} servers</div>
@@ -20,7 +23,8 @@ export const Flyout = ({group, pathname}: FlyoutProps) => (
                             subtitle={server.subtitle}
                             accent={group.accent}
                             state={pathname === server.path ? "on" : undefined}
-                            trailing={<Leds/>}
+                            off={off.has(server.path)}
+                            trailing={<Leds off={off.has(server.path)} onToggle={() => toggleServer(server.path)}/>}
                         />
                     </li>
                 ))}
@@ -28,3 +32,4 @@ export const Flyout = ({group, pathname}: FlyoutProps) => (
         </nav>
     </div>
 );
+};
