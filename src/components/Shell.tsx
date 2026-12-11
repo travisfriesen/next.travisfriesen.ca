@@ -10,6 +10,7 @@ import {
     type Hero as HeroKey, type MapKind, type Xf,
 } from "@/lib/camera";
 import {motionPaused} from "@/lib/motion";
+import type {Ease} from "@/lib/skyRender";
 import {useMaps} from "@/state/maps";
 import type {ReactNode} from "react";
 
@@ -77,11 +78,11 @@ export const Shell = ({children}: {children: ReactNode}) => {
     const hero = heroOf(shown.pathname);
     const swoop = phase !== "idle" && mid !== null;
     const xf = swoop && (phase === "out" || phase === "in0") ? mid : camFor(hero);
-    const xfTransition = motionPaused() ? "none"
-        : phase === "out" ? "transform 560ms cubic-bezier(.5,0,.35,1)"
-        : phase === "in0" ? "none"
-        : phase === "in1" ? "transform 900ms cubic-bezier(.2,.8,.15,1)"
-        : maps.dragging ? "none" : "transform 480ms steps(8, end)";
+    const ease: Ease = motionPaused() ? {kind: "none"}
+        : phase === "out" ? {kind: "bezier", ms: 560, p: [0.5, 0, 0.35, 1]}
+        : phase === "in0" ? {kind: "none"}
+        : phase === "in1" ? {kind: "bezier", ms: 900, p: [0.2, 0.8, 0.15, 1]}
+        : maps.dragging ? {kind: "none"} : {kind: "steps", ms: 480, n: 8};
 
     const content: CSSProperties = phase === "out" ? {opacity: 0, transition: "opacity 260ms linear"}
         : phase === "in0" ? {opacity: 0}
@@ -95,7 +96,7 @@ export const Shell = ({children}: {children: ReactNode}) => {
     return (
         <div className="site">
             <TopBar/>
-            <Hero hero={hero} xf={xf} xfTransition={xfTransition} content={content}/>
+            <Hero hero={hero} xf={xf} ease={ease} content={content}/>
             <div className="bodywrap" style={body}>
                 <Decos seed={seed} salt={shown.pathname.length}/>
                 <Routes location={shown}>{children}</Routes>

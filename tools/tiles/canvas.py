@@ -1,5 +1,5 @@
-import math, random, sys
-from PIL import Image, ImageDraw
+import base64, json, math, random, sys
+from PIL import Image
 theme = sys.argv[1]; LIGHT = theme == 'light'
 import os
 OUT = os.environ.get('OUT', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'public', 'sky')); os.makedirs(OUT, exist_ok=True)
@@ -122,43 +122,57 @@ def cell(x,y,sx):
         r=comet(lx,ly,sx)
         if r: return r
     return sky(x,y,sx)
-A=[[cell(x,y,0) for x in range(W)] for y in range(H)]
-Bp=[[cell(x,y,1) for x in range(W)] for y in range(H)]
-# base PNG
-im=Image.new('RGB',(W*T,H*T),GROUT); d=ImageDraw.Draw(im)
-for y in range(H):
-    for x in range(W):
-        d.rectangle((x*T+2,y*T+2,x*T+T-1,y*T+T-1),fill=A[y][x][0])
-im=im.convert('P',palette=Image.ADAPTIVE,colors=128)
+PT=PB=44   # extra sky rows above and below the original 164, so the writing page can pull back without hitting an edge
+A0=[[cell(x,y,0) for x in range(W)] for y in range(H)]
+B0=[[cell(x,y,1) for x in range(W)] for y in range(H)]
+# padding is computed after the original block so the noise lattice (lazy, order dependent) keeps the original pixels
+PY=list(range(-PT,0))+list(range(H,H+PB))
+PA={y:[sky(x,y,0) for x in range(W)] for y in PY}
+PB_={y:[sky(x,y,1) for x in range(W)] for y in PY}
+A={y:A0[y] for y in range(H)}; A.update(PA)
+Bp={y:B0[y] for y in range(H)}; Bp.update(PB_)
+ROWS=list(range(-PT,H+PB)); HH=len(ROWS)
 tag='L' if LIGHT else 'D'
-im.save(f'{OUT}/{tag}-space.png',optimize=True)
-hd=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W*T} {H*T}" width="{W*T}" height="{H*T}" shape-rendering="crispEdges">'
-rng=random.Random(5)
-sh=[f'<rect x="{x*T+2}" y="{y*T+2}" width="14" height="14" fill="{Bp[y][x][0]}"/>' for y in range(H) for x in range(W) if Bp[y][x][0]!=A[y][x][0] and (A[y][x][1] in 'prg' or (A[y][x][1]=='n' and rng.random()<0.2))]
-NSH,NST=4,3
-def split(items,n,name):
-    # each group blinks on its own clock, so the sky shimmers instead of flipping all at once
-    gs=[[] for _ in range(n)]
-    for it in items: gs[rng.randrange(n)].append(it)
-    for i,g in enumerate(gs): open(f'{OUT}/{tag}-{name}{i}.svg','w').write(hd+''.join(g)+'</svg>')
-split(sh,NSH,'shim')
-hx,hy=O['home']; bx,by=O['blog']
-st=[]
-for y in range(H):
-    for x in range(W):
-        if A[y][x][1] in 'sn':
-            lx,ly=x-hx,y-hy
-            if textmask(lx,ly)<(1.7 if LIGHT else 1.05): continue
-            p=0.030 if A[y][x][1]=='s' else 0.012
-            if rng.random()<p: st.append((x,y,rng.choice(STAR)))
-cr=[]
-for _ in range(70):
-    cx,cy=rng.randrange(3,W-3),rng.randrange(3,H-3)
-    lx,ly=cx-hx,cy-hy
-    if textmask(lx,ly)<(1.7 if LIGHT else 1.3): continue
-    if A[cy][cx][1] not in 'sn': continue
-    c0='#FFFFFF' if LIGHT else '#FFF7E0'
-    cr.append((cx,cy,c0))
-    for ddx,ddy in [(1,0),(-1,0),(0,1),(0,-1)]: cr.append((cx+ddx,cy+ddy,'#F3E6C8' if not LIGHT else '#E9F5EE'))
-split([f'<rect x="{x*T+2}" y="{y*T+2}" width="14" height="14" fill="{c}"/>' for x,y,c in st+cr],NST,'stars')
-print(theme,len(sh),len(st),len(cr))
+pal=[GROUT]
+def ci(c):
+    if c not in pal: pal.append(c)
+    return pal.index(c)
+base=bytearray()
+for y in ROWS:
+    for x in range(W): base.append(ci(A[y][x][0]))
+hx,hy=O['home']
+sh=[]; st=[]
+def collect(rows,rng):
+    for y in rows:
+        for x in range(W):
+            if Bp[y][x][0]!=A[y][x][0] and (A[y][x][1] in 'prg' or (A[y][x][1]=='n' and rng.random()<0.2)):
+                sh.append(((y+PT)*W+x,ci(Bp[y][x][0]),rng.randrange(4)))
+    for y in rows:
+        for x in range(W):
+            if A[y][x][1] in 'sn':
+                if textmask(x-hx,y-hy)<(1.7 if LIGHT else 1.05): continue
+                p=0.030 if A[y][x][1]=='s' else 0.012
+                if rng.random()<p: st.append(((y+PT)*W+x,ci(rng.choice(STAR)),rng.randrange(3)))
+def crosses(n,lo,hi,rng):
+    for _ in range(n):
+        cx,cy=rng.randrange(3,W-3),rng.randrange(lo,hi)
+        if textmask(cx-hx,cy-hy)<(1.7 if LIGHT else 1.3): continue
+        if A[cy][cx][1] not in 'sn': continue
+        g=rng.randrange(3)
+        st.append(((cy+PT)*W+cx,ci('#FFFFFF' if LIGHT else '#FFF7E0'),g))
+        for ddx,ddy in [(1,0),(-1,0),(0,1),(0,-1)]:
+            st.append(((cy+ddy+PT)*W+cx+ddx,ci('#E9F5EE' if LIGHT else '#F3E6C8'),g))
+r5=random.Random(5); collect(range(H),r5); crosses(70,3,H-3,r5)
+r6=random.Random(6); collect(PY,r6); crosses(40,-PT+3,-3,r6); crosses(40,H+3,H+PB-3,r6)
+flat=lambda l:[v for e in l for v in e]
+json.dump({'w':W,'h':HH,'pal':pal,'base':base64.b64encode(bytes(base)).decode(),'shim':flat(sh),'stars':flat(st)},open(f'{OUT}/{tag}-sky.json','w'),separators=(',',':'))
+# the writing page's card shows a crop of the comet, as a plain image
+cx0,cy0,cw,ch=182,146,50,20
+im=Image.new('RGB',(cw*T,ch*T),GROUT)
+for yy in range(ch):
+    for xx in range(cw):
+        c=A[cy0+yy][cx0+xx][0].lstrip('#'); rgb=tuple(int(c[i:i+2],16) for i in (0,2,4))
+        for dy in range(2,T):
+            for dx in range(2,T): im.putpixel((xx*T+dx,yy*T+dy),rgb)
+im.save(f'{OUT}/{tag}-comet.png',optimize=True)
+print(theme,len(pal),len(sh),len(st))

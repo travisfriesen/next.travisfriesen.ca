@@ -1,6 +1,6 @@
 import {createContext, useCallback, useContext, useMemo, useState, type ReactNode} from "react";
 import {clampCam, freshCam, mapHeight, type Cam, type MapKind} from "@/lib/camera";
-import type {Box} from "@/lib/tiles";
+import type {Box, Tile} from "@/lib/tiles";
 
 interface Slot {cam: Cam | null; sel: string | null; filter: string}
 const blank = (): Slot => ({cam: null, sel: null, filter: "all"});
@@ -8,6 +8,8 @@ const blank = (): Slot => ({cam: null, sel: null, filter: "all"});
 interface MapsApi {
     vw: number;
     setVw: (vw: number) => void;
+    overlay: {kind: MapKind; tiles: Tile[]} | null;
+    setOverlay: (o: {kind: MapKind; tiles: Tile[]} | null) => void;
     dragging: boolean;
     setDragging: (d: boolean) => void;
     cam: (k: MapKind) => Cam;
@@ -27,13 +29,14 @@ export const MapsProvider = ({children}: {children: ReactNode}) => {
     const [vw, setVw] = useState(() => (typeof window === "undefined" ? 1440 : window.innerWidth));
     const [slots, setSlots] = useState<Record<MapKind, Slot>>({work: blank(), projects: blank()});
     const [dragging, setDragging] = useState(false);
+    const [overlay, setOverlay] = useState<{kind: MapKind; tiles: Tile[]} | null>(null);
 
     const cam = useCallback((k: MapKind) => clampCam(k, vw, slots[k].cam ?? freshCam(k, vw)), [vw, slots]);
     const patch = useCallback((k: MapKind, p: Partial<Slot>) => setSlots((s) => ({...s, [k]: {...s[k], ...p}})), []);
     const setCam = useCallback((k: MapKind, c: Cam) => patch(k, {cam: clampCam(k, vw, c)}), [patch, vw]);
 
     const api = useMemo<MapsApi>(() => ({
-        vw, setVw, dragging, setDragging, cam, setCam, patch,
+        vw, setVw, dragging, setDragging, overlay, setOverlay, cam, setCam, patch,
         sel: (k) => slots[k].sel,
         filter: (k) => slots[k].filter,
         focusAt: (k, x, y, z) => setCam(k, {x, y, z}),
@@ -43,7 +46,7 @@ export const MapsProvider = ({children}: {children: ReactNode}) => {
         },
         reset: (k) => patch(k, {cam: clampCam(k, vw, freshCam(k, vw)), filter: "all"}),
         resetCams: () => setSlots((s) => ({work: {...s.work, cam: null}, projects: {...s.projects, cam: null}})),
-    }), [vw, dragging, cam, setCam, patch, slots]);
+    }), [vw, dragging, overlay, cam, setCam, patch, slots]);
 
     return <Ctx.Provider value={api}>{children}</Ctx.Provider>;
 };

@@ -30,7 +30,7 @@ export const BlogPage = () => {
                             <span style={{marginTop: 8, color: "var(--gold)", textDecoration: "underline"}}>Read the post</span>
                         </div>
                         <div aria-hidden="true" className="latestimg" style={{minHeight: 180, backgroundColor: "var(--night2)", imageRendering: "pixelated",
-                            backgroundImage: `url(/sky/${t}-space.png)`, backgroundPosition: "-2916px -2340px", backgroundSize: "7680px 2624px"}}/>
+                            backgroundImage: `url(/sky/${t}-comet.png)`, backgroundPosition: "0 0"}}/>
                     </Link>
                 )}
             </section>

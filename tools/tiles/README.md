@@ -28,6 +28,6 @@ pnpm sky dark
 pnpm sky light
 ```
 
-Writes `{D,L}-space.png` (7680 x 2624: 480 x 164 tiles, so it covers screens up to about 5000px wide), `-shim.svg` and `-stars.svg` into `public/sky/`. Set `OUT=some/folder` to write elsewhere and `W=tiles` to change the width. Region origins in tiles: home (180,4), work (300,4), projects (140,56), blog (180,146). If you move them, update `OFF` in `src/lib/camera.ts` to match. Edit the palette and placement at the top of `canvas.py`.
+Writes `{D,L}-sky.json` (480 x 252 tiles: palette, one index per tile, the shimmer and star tiles with their blink groups) and `{D,L}-comet.png` into `public/sky/`. `src/lib/skyRender.ts` paints the JSON into one canvas with whole-device-pixel tiles. The first 44 and last 44 rows are padding around the original 164. Set `OUT=some/folder` to write elsewhere and `W=tiles` to change the width. Region origins in tiles: home (180,48), work (300,48), projects (140,100), blog (180,190). If you move them, update `OFF` in `src/lib/camera.ts` to match. Edit the palette and placement at the top of `canvas.py`.
 
 `icons.py` holds the 8x8 pixel icons used by the original prototype.

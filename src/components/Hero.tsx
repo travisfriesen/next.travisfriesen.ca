@@ -4,13 +4,14 @@ import {ProjectsHero, WorkHero} from "@/components/MapHeroes";
 import {motionPaused} from "@/lib/motion";
 import {site} from "@/content/site";
 import {useTheme} from "@/hooks/useTheme";
-import {fmtXf, heroHeight, SKY_H, SKY_W, type Hero as HeroKey, type Xf} from "@/lib/camera";
+import {heroHeight, skyOrigin, type Hero as HeroKey, type Xf} from "@/lib/camera";
+import {loadSky, SkyRenderer, type Ease} from "@/lib/skyRender";
 import {useMaps} from "@/state/maps";
 
 interface Props {
     hero: HeroKey;
     xf: Xf;
-    xfTransition: string;
+    ease: Ease;
     content: CSSProperties;
 }
 
@@ -31,7 +32,7 @@ export const HomeIntro = () => (
 const HomeHero = () => <div className="home-hero pad"><HomeIntro/></div>;
 
 /** A window onto the one shared sky. The camera is set by the page; the page content sits on top. */
-export const Hero = ({hero, xf, xfTransition, content}: Props) => {
+export const Hero = ({hero, xf, ease, content}: Props) => {
     const {theme} = useTheme();
     const maps = useMaps();
     const el = useRef<HTMLDivElement>(null);
@@ -45,17 +46,34 @@ export const Hero = ({hero, xf, xfTransition, content}: Props) => {
         return () => ro.disconnect();
     }, [setVw]);
 
+    const canvas = useRef<HTMLCanvasElement>(null);
+    const sky = useRef<SkyRenderer | null>(null);
     const t = theme === "light" ? "L" : "D";
+    useEffect(() => {
+        const r = new SkyRenderer(canvas.current as HTMLCanvasElement);
+        sky.current = r;
+        return () => { r.destroy(); sky.current = null; };
+    }, []);
+    useEffect(() => {
+        let live = true;
+        loadSky(t).then((d) => { if (live) sky.current?.setData(d); });
+        return () => { live = false; };
+    }, [t]);
+    const {overlay} = maps;
+    useEffect(() => {
+        const [ox, oy] = overlay ? skyOrigin(overlay.kind) : [0, 0];
+        sky.current?.setOverlay(overlay ? overlay.tiles.map((p) => ({x: ox + (p.px - 2) / 16, y: oy + (p.py - 2) / 16, c: p.c})) : []);
+    }, [overlay]);
+    const ek = JSON.stringify(ease);
+    useEffect(() => {
+        sky.current?.setXf({tx: xf.tx, ty: xf.ty, z: xf.z}, JSON.parse(ek));
+    }, [xf.tx, xf.ty, xf.z, ek]);
     const h = heroHeight(hero, maps.vw);
     return (
         <>
             <div ref={el} className="hero" style={{height: h, transition: motionPaused() ? "none" : "height 560ms cubic-bezier(.2,.7,.2,1)"}}>
-                <div className="sky" role="img" style={{width: SKY_W, height: SKY_H, transform: fmtXf(xf), transition: xfTransition}}
-                     aria-label="A mosaic of space: nebulae in teal, violet and amber, a ringed planet at the top left and a comet far below, one canvas shared by every page.">
-                    <img src={`/sky/${t}-space.png`} alt="" draggable={false}/>
-                    {[0, 1, 2, 3].map((i) => <img key={`m${i}`} className={`shim shim${i}`} src={`/sky/${t}-shim${i}.svg`} alt="" draggable={false}/>)}
-                    {[0, 1, 2].map((i) => <img key={`s${i}`} className={`glint glint${i}`} src={`/sky/${t}-stars${i}.svg`} alt="" draggable={false}/>)}
-                </div>
+                <canvas ref={canvas} className="sky" role="img"
+                        aria-label="A mosaic of space: nebulae in teal, violet and amber, a ringed planet at the top left and a comet far below, one canvas shared by every page."/>
                 <div className="hero-layer" style={{height: h, ...content}}>
                     {hero === "home" && <HomeHero/>}
                     {hero === "work" && <WorkHero/>}
