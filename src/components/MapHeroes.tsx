@@ -31,6 +31,7 @@ export const ProjectsHero = () => {
     const sel = maps.sel("projects") ?? defaultProject().id;
     const pins: Pin[] = m.planets.map(({p, x, y}) => ({
         id: p.id, lx: x * 16, ly: y * 16, label: p.name, aria: `${systemName(p.system)}: ${p.name}`, selected: p.id === sel,
+        callout: {meta: [p.status, p.year].filter(Boolean).join(" · "), links: p.links},
         onPick: () => {
             maps.patch("projects", {sel: p.id});
             maps.focusAt("projects", x * 16, y * 16, 1.9);
