@@ -5,7 +5,7 @@ declare const __GIT_HASH__: string;
 
 interface ImportMetaEnv {
     readonly VITE_CONTACT_ENDPOINT?: string;
-    readonly VITE_TURNSTILE_SITE_KEY?: string;
+    readonly VITE_RECAPTCHA_SITE_KEY?: string;
     readonly VITE_STATUS_URL?: string;
 }
 

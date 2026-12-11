@@ -1,5 +1,5 @@
 import {useState, type FormEvent} from "react";
-import {Turnstile} from "@/components/Turnstile";
+import {Recaptcha} from "@/components/Recaptcha";
 
 type State = "idle" | "sending" | "sent" | "error";
 
@@ -70,7 +70,7 @@ export const ContactForm = () => {
                         <input id="f-website" name="website" type="text" tabIndex={-1} autoComplete="off"/>
                     </div>
 
-                    <Turnstile/>
+                    <Recaptcha/>
 
                     <button type="submit" className="btn bp" style={{alignSelf: "flex-start", margin: 5}} disabled={state === "sending"}>
                         {state === "sending" ? "Sending..." : "Send message"}

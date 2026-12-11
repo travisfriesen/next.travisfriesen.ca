@@ -77,7 +77,7 @@ Plain markdown tables are not enabled (that needs `remark-gfm`). Use `SpecTable`
 
 ## Contact form
 
-The form posts `name`, `email`, `message` (plus the Turnstile token, if any) as `multipart/form-data` to `VITE_CONTACT_ENDPOINT`, with `Accept: application/json`. Any 2xx response counts as sent. A filled honeypot field (`website`) is dropped on the client without sending.
+The form posts `name`, `email`, `message` (plus the reCAPTCHA token, if any) as `multipart/form-data` to `VITE_CONTACT_ENDPOINT`, with `Accept: application/json`. Any 2xx response counts as sent. A filled honeypot field (`website`) is dropped on the client without sending.
 
 If `VITE_CONTACT_ENDPOINT` is not set, submitting shows the error state. No email address appears anywhere in the site or its source.
 
@@ -86,7 +86,7 @@ Environment (copy to `.env.local`, or set in your host):
 | Variable | Purpose |
 | --- | --- |
 | `VITE_CONTACT_ENDPOINT` | Where the form posts |
-| `VITE_TURNSTILE_SITE_KEY` | Public Turnstile site key. Without it the slot shows a placeholder |
+| `VITE_RECAPTCHA_SITE_KEY` | Public reCAPTCHA v2 (checkbox) site key. Without it the slot shows a placeholder |
 | `VITE_STATUS_URL` | Live status feed (see below) |
 
 ### Option A: Cloudflare Pages Function
@@ -95,7 +95,7 @@ Set `VITE_CONTACT_ENDPOINT=/api/contact`. Add `functions/api/contact.ts`:
 
 ```ts
 interface Env {
-  TURNSTILE_SECRET: string;
+  RECAPTCHA_SECRET: string;
   RESEND_API_KEY: string;
   CONTACT_TO: string;
   CONTACT_FROM: string;
@@ -105,11 +105,11 @@ export const onRequestPost: PagesFunction<Env> = async ({request, env}) => {
   const form = await request.formData();
   if (form.get("website")) return Response.json({ok: true}); // honeypot
 
-  const check = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+  const check = await fetch("https://www.google.com/recaptcha/api/siteverify", {
     method: "POST",
     body: new URLSearchParams({
-      secret: env.TURNSTILE_SECRET,
-      response: String(form.get("cf-turnstile-response") ?? ""),
+      secret: env.RECAPTCHA_SECRET,
+      response: String(form.get("g-recaptcha-response") ?? ""),
       remoteip: request.headers.get("CF-Connecting-IP") ?? "",
     }),
   });
@@ -132,11 +132,11 @@ export const onRequestPost: PagesFunction<Env> = async ({request, env}) => {
 };
 ```
 
-Set `TURNSTILE_SECRET`, `RESEND_API_KEY`, `CONTACT_TO` and `CONTACT_FROM` as encrypted environment variables in the Pages project. Resend is one example; any HTTP mail API works the same way. The recipient stays in the environment, not in the repo.
+Set `RECAPTCHA_SECRET`, `RESEND_API_KEY`, `CONTACT_TO` and `CONTACT_FROM` as encrypted environment variables in the Pages project. Resend is one example; any HTTP mail API works the same way. The recipient stays in the environment, not in the repo.
 
 ### Option B: Formspree
 
-Create a form in Formspree and set `VITE_CONTACT_ENDPOINT=https://formspree.io/f/<your-form-id>`. Formspree replies to the `email` field and applies its own spam filtering. Check Formspree's current docs on whether it verifies Turnstile tokens. If it does not, the widget only gates the form on the page and does not protect the endpoint.
+Create a form in Formspree and set `VITE_CONTACT_ENDPOINT=https://formspree.io/f/<your-form-id>`. Formspree replies to the `email` field and applies its own spam filtering. Check Formspree's current docs on whether it verifies reCAPTCHA tokens. If it does not, the widget only gates the form on the page and does not protect the endpoint.
 
 ## Status lights
 
