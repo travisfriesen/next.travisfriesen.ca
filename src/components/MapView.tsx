@@ -1,4 +1,4 @@
-import {useRef, type KeyboardEvent, type PointerEvent} from "react";
+import {useEffect, useRef, type KeyboardEvent, type PointerEvent} from "react";
 import {camTransform, fitZoom, world, type MapKind} from "@/lib/camera";
 import type {Tile} from "@/lib/tiles";
 import {motionPaused} from "@/lib/motion";
@@ -20,6 +20,23 @@ interface Props {
     ariaLabel: string;
 }
 
+
+/** Tiles are painted into a 1:1 bitmap and scaled with the same nearest-neighbour sampling as the sky image,
+ *  so the map's grid and the sky's grid land on the same device pixels at every zoom. */
+const TileCanvas = ({tiles, width, height}: {tiles: Tile[]; width: number; height: number}) => {
+    const ref = useRef<HTMLCanvasElement>(null);
+    useEffect(() => {
+        const ctx = ref.current?.getContext("2d");
+        if (!ctx) return;
+        ctx.clearRect(0, 0, width, height);
+        for (const t of tiles) {
+            ctx.fillStyle = t.c;
+            ctx.fillRect(t.px, t.py, 14, 14);
+        }
+    }, [tiles, width, height]);
+    return <canvas ref={ref} aria-hidden="true" width={width} height={height}
+                   style={{position: "absolute", left: 0, top: 0, width, height, imageRendering: "pixelated"}}/>;
+};
 
 /** A pannable, zoomable tile map. Its camera lives in MapsProvider so the sky behind it can follow. */
 export const MapView = ({kind, id, tiles, pins, labels, num, title, lede, ariaLabel}: Props) => {
@@ -75,9 +92,7 @@ export const MapView = ({kind, id, tiles, pins, labels, num, title, lede, ariaLa
                  aria-label={`${ariaLabel} Drag to move around. Arrow keys pan, plus and minus zoom, Escape zooms out.`}
                  onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onKeyDown={onKey}>
                 <div className="mapworld" style={{width: WW, height: WH, transform: camTransform(vw, cam), transition}}>
-                    <svg aria-hidden="true" width={WW} height={WH} shapeRendering="crispEdges" style={{position: "absolute", left: 0, top: 0}}>
-                        {tiles.map((t) => <rect key={`${t.px},${t.py}`} x={t.px} y={t.py} width={14} height={14} fill={t.c}/>)}
-                    </svg>
+                    <TileCanvas tiles={tiles} width={WW} height={WH}/>
                     {labels.map((l) => l.onPick ? (
                         <button key={l.key} type="button" className="maplabel" aria-label={l.aria} onClick={l.onPick}
                                 style={{left: l.lx, top: l.ly, transform: `scale(${inv})`}}>{l.name}</button>
