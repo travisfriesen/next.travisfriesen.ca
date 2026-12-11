@@ -186,6 +186,7 @@ textarea.inp{padding:10px 12px;resize:vertical}
 .fr.ac{fill:var(--gold)}.fr.wk{fill:var(--deep)}
 .ft{font:14px "Departure Mono",monospace}.ft.dk{fill:var(--onaccent)}.ft.lt{fill:var(--ink)}
 .prose pre{background:#15111A;color:#EADFC8}
-.more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--gold)}
-.more summary:hover{color:var(--cream)}
-.more[open] summary{margin-bottom:8px}
+.cardfoot{margin-top:auto;display:flex;align-items:center;gap:12px}
+.iconlink{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+a.iconlink:hover{background:var(--ochre);color:var(--onaccent);box-shadow:inset 0 0 0 2px var(--ochre)}
+.iconlink.off{opacity:.35}

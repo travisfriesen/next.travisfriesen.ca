@@ -17,6 +17,22 @@ export const ProjectIcon = ({name}: {name: string}) => (
     </svg>
 );
 
+const GIT = ["##...##.", "##...##.", ".#...#..", ".##.##..", "..###...", "...#....", "..###...", "..###..."];
+const WEB = ["..####..", ".#.##.#.", "#..##..#", "########", "########", "#..##..#", ".#.##.#.", "..####.."];
+const linkFor = (p: MapProject, re: RegExp) => p.links.find((l) => re.test(l.label))?.href;
+
+/** A square pixel-icon link. With no URL it stays as a dim, inert slot so the footers line up. */
+const IconLink = ({href, label, glyph}: {href?: string; label: string; glyph: string[]}) => {
+    const svg = (
+        <svg width="24" height="24" viewBox="0 0 8 8" shapeRendering="crispEdges" aria-hidden="true" fill="currentColor">
+            {glyph.flatMap((row, y) => [...row].map((c, x) => c === "#" ? <rect key={`${x},${y}`} x={x} y={y} width="1" height="1"/> : null))}
+        </svg>
+    );
+    return href
+        ? <a className="iconlink" href={href} aria-label={label} title={label}>{svg}</a>
+        : <span className="iconlink off" aria-hidden="true">{svg}</span>;
+};
+
 export const ProjectLinks = ({p}: {p: MapProject}) => (
     <p className="links">{p.links.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}</p>
 );
@@ -91,15 +107,11 @@ export const ProjectsPage = () => {
                             <p className="mute">{[p.year, systemName(p.system)].filter(Boolean).join(" · ")}</p>
                             <p>{p.summary}</p>
                             <Tags items={p.stack}/>
-                            {p.entry && (
-                                <details className="more">
-                                    <summary>What I built</summary>
-                                    <div className="prose"><p.entry.Body components={mdxComponents}/></div>
-                                </details>
-                            )}
-                            {p.links.length > 0 && <ProjectLinks p={p}/>}
-                            <button type="button" className="btn bs" style={{marginTop: "auto", alignSelf: "flex-start"}}
-                                    onClick={() => { focus(p); window.scrollTo(0, 0); }}>Find it in orbit</button>
+                            <div className="cardfoot">
+                                <button type="button" className="btn bs" onClick={() => { focus(p); window.scrollTo(0, 0); }}>Find it in orbit</button>
+                                <IconLink href={linkFor(p, /source|repo|git/i)} label={`${p.name} source on git`} glyph={GIT}/>
+                                <IconLink href={linkFor(p, /^(?!.*(source|repo|git))/i)} label={`${p.name} website`} glyph={WEB}/>
+                            </div>
                         </article>
                     ))}
                 </div>
