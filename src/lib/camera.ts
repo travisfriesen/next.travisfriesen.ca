@@ -56,5 +56,5 @@ export const midXf = (a: Xf, aH: number, b: Xf, bH: number, vw: number): Xf => {
 };
 
 export const fmtXf = (c: Xf) => `translate(${c.tx.toFixed(1)}px, ${c.ty.toFixed(1)}px) scale(${c.z.toFixed(4)})`;
-export const camTransform = (k: MapKind, vw: number, c: Cam) =>
+export const camTransform = (vw: number, c: Cam) =>
     `translate(${(vw / 2 - c.x * c.z).toFixed(1)}px, ${(mapHeight(vw) / 2 - c.y * c.z).toFixed(1)}px) scale(${c.z.toFixed(4)})`;

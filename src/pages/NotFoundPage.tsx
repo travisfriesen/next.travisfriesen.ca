@@ -1,14 +1,15 @@
 import {Link} from "react-router";
-import {Panel} from "@/components/Panel";
 import {useDocumentTitle} from "@/hooks/useDocumentTitle";
 
-export const NotFoundPage = ({what = "page"}: { what?: string }) => {
+export const NotFoundPage = ({what = "page"}: {what?: string}) => {
     useDocumentTitle("Not found");
-
     return (
-        <Panel file="404">
-            <h2>No such {what}</h2>
-            <p className="sub">That address is not in the rack. Pick a slab on the left, or go back to the <Link to="/">start</Link>.</p>
-        </Panel>
+        <main className="pad page">
+            <section>
+                <p className="num">Ω</p>
+                <h1 className="h2">No such {what}</h1>
+                <p className="lede">That address is not on the map. <Link to="/">Back to the start</Link>.</p>
+            </section>
+        </main>
     );
 };
