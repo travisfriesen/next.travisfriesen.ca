@@ -81,14 +81,14 @@ export const Console = () => {
         setCmd("");
         if (c === "clear") return setLog([]);
         if (c === "work" || c === "projects" || c === "blog") return void navigate(`/${c}`);
-        const echo = {text: `travis > ${c}`, color: "var(--verdigris)"};
+        const echo = {text: `travis > ${c}`, color: "var(--verd-text)"};
         if (c === "launch") {
             setLaunched(true);
             return say([echo, {text: "Ignition. Watch the margin.", color: "var(--ink)"}]);
         }
         const [head, ...rest] = c.split(" ");
         const out = commands[c]?.() ?? (head === "kubectl" ? kubectl(rest.join(" ")) : head === "flux" ? flux(rest.join(" ")) : undefined);
-        say([echo, out ? {text: out, color: "var(--ink)"} : {text: `Unknown command: ${c}. Try help.`, color: "var(--terracotta)"}]);
+        say([echo, out ? {text: out, color: "var(--ink)"} : {text: `Unknown command: ${c}. Try help.`, color: "var(--err-text)"}]);
     };
 
     return (
@@ -98,7 +98,7 @@ export const Console = () => {
                 {log.map((l, i) => <div key={i} style={{color: l.color}}>{l.text}</div>)}
             </div>
             <div className="prompt">
-                <span style={{color: "var(--verdigris)"}}>travis &gt;</span>
+                <span style={{color: "var(--verd-text)"}}>travis &gt;</span>
                 <input aria-label="Console command" value={cmd} autoComplete="off" spellCheck={false}
                        onChange={(e) => setCmd(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); run(cmd); } }}/>
                 <span className="caret" aria-hidden="true" style={{width: 10, height: 20, background: "var(--gold)"}}/>

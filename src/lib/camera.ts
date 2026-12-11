@@ -10,7 +10,7 @@ const OFF: Record<Hero, [number, number]> = {home: [180, 4], work: [300, 4], pro
 export const MAP_TILES: Record<MapKind, {W: number; H: number}> = {work: {W: 160, H: 64}, projects: {W: 192, H: 80}};
 
 export const mapHeight = (vw: number) => Math.round(Math.max(340, Math.min(560, vw * 0.36)));
-export const heroHeight = (h: Hero, vw: number) => ({home: 640, work: mapHeight(vw), projects: mapHeight(vw), blog: 220})[h];
+export const heroHeight = (h: Hero, vw: number) => ({home: vw < 700 ? 780 : 640, work: mapHeight(vw), projects: mapHeight(vw), blog: 220})[h];
 
 export const world = (k: MapKind) => ({WW: MAP_TILES[k].W * 16, WH: MAP_TILES[k].H * 16});
 export const fitZoom = (k: MapKind, vw: number) => {
