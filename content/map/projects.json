@@ -1,0 +1,22 @@
+{
+  "systems": [
+    {"id": "web", "name": "Web and platforms", "at": [22, 36]},
+    {"id": "infra", "name": "Infrastructure", "at": [68, 44]},
+    {"id": "bots", "name": "Bots", "at": [116, 36]},
+    {"id": "hardware", "name": "Hardware", "at": [164, 44]}
+  ],
+  "projects": [
+    {"id": "tessellatepos", "slug": "tessellatepos", "system": "web", "order": 1, "icon": "temple", "year": "2026"},
+    {"id": "commitcv", "slug": "commitcv", "system": "web", "order": 2, "icon": "site", "year": "2025"},
+    {"id": "rubys-paradise", "slug": "rubys-paradise", "system": "web", "order": 3, "icon": "ship", "year": "2024"},
+    {
+      "id": "olympus", "system": "infra", "order": 1, "icon": "sun",
+      "name": "Olympus", "status": "Live",
+      "summary": "A live portal for the homelab: hosts, the stack and its history.",
+      "stack": ["Kubernetes", "Flux", "Caddy"],
+      "links": [{"label": "Live site", "href": "https://infrastructure.travisfriesen.ca"}]
+    },
+    {"id": "honkbot", "slug": "honkbot", "system": "bots", "order": 1, "icon": "bot", "year": "2024"},
+    {"id": "wifi-sensing", "slug": "wifi-sensing", "system": "hardware", "order": 1, "icon": "maze", "year": "2026"}
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "clusters": [
+    {"id": "work", "name": "Work", "at": [22, 30]},
+    {"id": "study", "name": "Study", "at": [84, 46]},
+    {"id": "lab", "name": "Lab", "at": [128, 22]}
+  ],
+  "roles": [
+    {
+      "id": "rbc-qe", "cluster": "work", "slug": "rbc",
+      "title": "Quality Engineering Intern", "org": "Royal Bank of Canada", "short": "RBC quality eng.",
+      "start": "2025-05", "end": "2025-08", "location": "Toronto",
+      "summary": "First of two internship terms at RBC, on the quality engineering side.",
+      "highlights": [
+        "Migrated 30+ APIs from Jenkins to GitHub Actions with Ansible, so the pipelines are easier to maintain and more consistent.",
+        "Wrote a custom Robot Framework library that extracts and validates PDF form data, handling form variations with regex-based comparisons."
+      ],
+      "stack": ["GitHub Actions", "Jenkins", "Ansible", "Robot Framework"]
+    },
+    {
+      "id": "rbc-dev", "cluster": "work", "slug": "rbc",
+      "title": "Software Developer Intern", "org": "Royal Bank of Canada", "short": "RBC developer",
+      "start": "2026-05", "end": "2026-08", "location": "Toronto",
+      "summary": "Second term at RBC, building platform tooling and a codebase analysis pipeline.",
+      "highlights": [
+        "Built a 7-stage codebase parsing and enrichment pipeline across COBOL, JCL, Java, C#, Python, JavaScript and database dialects.",
+        "Sped it up about 8x with parallel and batch processing: 70+ repositories in under 2 hours, about 15,000 Neo4j graph nodes.",
+        "Designed an on-demand container orchestration platform and job templating system on OpenShift and Kubernetes.",
+        "Built compliant RHEL images with Vault credential injection and a WebSocket terminal with audit logging.",
+        "Architected an extendable cron-based job service with pluggable job types."
+      ],
+      "stack": ["OpenShift", "Kubernetes", "Vault", "Neo4j", "tree-sitter", "Python", "Java"]
+    },
+    {
+      "id": "uofm", "cluster": "study", "slug": "uofm",
+      "title": "Computer Science, philosophy minor", "org": "University of Manitoba", "short": "University of Manitoba",
+      "start": "2023-09", "end": "2029-04", "location": "Winnipeg",
+      "summary": "B.Sc. in Computer Science with a minor in Philosophy. Expected graduation April 2029.",
+      "highlights": [],
+      "stack": ["Java", "Python", "SQL"]
+    },
+    {
+      "id": "cssa", "cluster": "study", "slug": "uofm",
+      "title": "CSSA President", "org": "Computer Science Students Association", "short": "CSSA president",
+      "start": "2023-09", "end": null, "location": "Winnipeg",
+      "summary": "On the CSSA council since 2023 as Director of Technology, then Director of Promotions, and president since 2025.",
+      "highlights": [
+        "Lead a team of 10 other directors and 40+ councillors who run programming and resources for computer science students.",
+        "Plan and host events, from promotional targets to the budget and sponsors."
+      ],
+      "stack": []
+    },
+    {
+      "id": "olympus", "cluster": "lab",
+      "title": "Olympus homelab", "org": "At home", "short": "Olympus homelab",
+      "start": "", "end": null, "location": "At home",
+      "summary": "Learning infrastructure by running it: Proxmox hosts and a high-availability Kubernetes cluster managed with Flux.",
+      "highlights": [
+        "Three control-plane nodes and five workers, kept in step with Git by Flux.",
+        "Short-lived CI credentials from Vault instead of stored secrets."
+      ],
+      "stack": ["Kubernetes", "Flux", "Proxmox", "OPNsense", "Vault"]
+    },
+    {
+      "id": "htv11", "cluster": "lab", "slug": "wifi-sensing",
+      "title": "Hack the Valley 11", "org": "University of Toronto", "short": "Hack the Valley 11",
+      "start": "2026-10", "end": "2026-10", "location": "Toronto",
+      "summary": "A 36-hour hackathon. We sensed movement from Wi-Fi channel data.",
+      "highlights": ["A Raspberry Pi 4B listens while a Pico 2 W transmits."],
+      "stack": ["Raspberry Pi", "Pico 2 W"]
+    }
+  ]
+}
