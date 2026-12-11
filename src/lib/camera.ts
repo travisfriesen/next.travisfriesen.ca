@@ -4,9 +4,9 @@ export interface Xf {tx: number; ty: number; z: number}
 export type Hero = "home" | "work" | "projects" | "blog";
 export type MapKind = "work" | "projects";
 
-export const SKY_W = 4480;
+export const SKY_W = 7680;
 export const SKY_H = 2624;
-const OFF: Record<Hero, [number, number]> = {home: [4, 4], work: [104, 4], projects: [4, 56], blog: [104, 146]};
+const OFF: Record<Hero, [number, number]> = {home: [180, 4], work: [300, 4], projects: [140, 56], blog: [180, 146]};
 export const MAP_TILES: Record<MapKind, {W: number; H: number}> = {work: {W: 160, H: 64}, projects: {W: 192, H: 80}};
 
 export const mapHeight = (vw: number) => Math.round(Math.max(340, Math.min(560, vw * 0.36)));
@@ -40,10 +40,7 @@ export const skyXf = (h: Hero, vw: number, map?: Cam): Xf => {
         const vh = mapHeight(vw);
         return {tx: vw / 2 - map.x * map.z - map.z * o[0] * 16, ty: vh / 2 - map.y * map.z - map.z * o[1] * 16, z: map.z};
     }
-    // Home is centred on its region; zoom in on wide screens so the sky always reaches both edges.
-    const z = h === "home" ? Math.max(1, vw / 1568) : 1;
-    const tx = Math.max(vw - SKY_W * z, Math.min(0, vw / 2 - (o[0] + 45) * 16 * z));
-    return {tx, ty: -o[1] * 16 * z, z};
+    return {tx: vw / 2 - (o[0] + 45) * 16, ty: -o[1] * 16, z: 1};
 };
 
 /** The pulled-back camera the swoop passes through, centred between the two pages. */

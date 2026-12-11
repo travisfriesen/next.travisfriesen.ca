@@ -28,6 +28,6 @@ pnpm sky dark
 pnpm sky light
 ```
 
-Writes `{D,L}-space.png`, `-shim.svg` and `-stars.svg` into `public/sky/` (pass a folder as a second argument to write elsewhere). Edit the palette and region placement at the top of `canvas.py`.
+Writes `{D,L}-space.png` (7680 x 2624: 480 x 164 tiles, so it covers screens up to about 5000px wide), `-shim.svg` and `-stars.svg` into `public/sky/`. Set `OUT=some/folder` to write elsewhere and `W=tiles` to change the width. Region origins in tiles: home (180,4), work (300,4), projects (140,56), blog (180,146). If you move them, update `OFF` in `src/lib/camera.ts` to match. Edit the palette and placement at the top of `canvas.py`.
 
 `icons.py` holds the 8x8 pixel icons used by the original prototype.

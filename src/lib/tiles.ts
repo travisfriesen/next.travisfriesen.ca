@@ -94,7 +94,7 @@ export const buildProj = (d: ProjData, th: ThemeName): ProjMap => {
         const list = d.projects.filter((p) => p.system === s.id).sort((a, b) => a.order - b.order);
         let rmax = 6;
         list.forEach((p, k) => {
-            const r = 10 + k * 6.5, ry = r * 0.45, n = Math.round(r * 10), dotEvery = Math.max(3, Math.round(n / (r / 2.2)));
+            const r = 16 + k * 7, ry = r * 0.45, n = Math.round(r * 10), dotEvery = Math.max(3, Math.round(n / (r / 2.2)));
             rmax = r;
             for (let i = 0; i < n; i++) {
                 const t = (2 * Math.PI * i) / n;

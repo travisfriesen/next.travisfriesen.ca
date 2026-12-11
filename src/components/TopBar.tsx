@@ -35,7 +35,7 @@ export const TopBar = () => {
                     </nav>
                     <span className="sep" aria-hidden="true"/>
                     <button type="button" className="navitem" aria-label={label} onClick={toggle}>
-                        <Icon name={theme === "dark" ? "sun" : "moon"}/><span className="navlabel">{label}</span>
+                        <Icon name={theme === "dark" ? "sun" : "moon"}/>
                     </button>
                 </div>
             </div>

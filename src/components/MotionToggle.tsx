@@ -10,8 +10,8 @@ const Glyph = ({paused}: {paused: boolean}) => (
 export const MotionToggle = () => {
     const {paused, toggle} = useMotion();
     return (
-        <button type="button" className="motion" onClick={toggle} aria-pressed={paused}>
-            <Glyph paused={paused}/>{paused ? "Play motion" : "Pause motion"}
+        <button type="button" className="motion" onClick={toggle} aria-pressed={paused} aria-label={paused ? "Play motion" : "Pause motion"} title={paused ? "Play motion" : "Pause motion"}>
+            <Glyph paused={paused}/>
         </button>
     );
 };

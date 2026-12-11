@@ -18,7 +18,7 @@ export const BlogPage = () => {
     return (
         <main className="pad page" style={{gap: 64, paddingTop: 64}}>
             <section aria-labelledby="h-blog">
-                <SecHead num="Α" title={site.pages.blog.title} id="h-blog" as="h1"
+                <SecHead num="α" title={site.pages.blog.title} id="h-blog" as="h1"
                          lede={site.pages.blog.lede}/>
                 {latest && (
                     <Link className="card g2" to={`/blog/${latest.data.id.toLowerCase()}`}
@@ -30,12 +30,12 @@ export const BlogPage = () => {
                             <span style={{marginTop: 8, color: "var(--gold)", textDecoration: "underline"}}>Read the post</span>
                         </div>
                         <div aria-hidden="true" style={{minHeight: 180, backgroundColor: "var(--night2)", imageRendering: "pixelated",
-                            backgroundImage: `url(/sky/${t}-space.png)`, backgroundPosition: "-1700px -2340px", backgroundSize: "4480px 2624px"}}/>
+                            backgroundImage: `url(/sky/${t}-space.png)`, backgroundPosition: "-2916px -2340px", backgroundSize: "7680px 2624px"}}/>
                     </Link>
                 )}
             </section>
             <section aria-labelledby="h-posts">
-                <SecHead num="Β" title="All posts" id="h-posts" lede="Newest first."/>
+                <SecHead num="β" title="All posts" id="h-posts" lede="Newest first."/>
                 <div role="group" aria-label="Filter posts" className="controls" style={{marginBottom: 24}}>
                     {tags.map((k) => <button key={k} type="button" className="chip" aria-pressed={k === tag} onClick={() => setTag(k)}>{k}</button>)}
                 </div>

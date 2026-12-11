@@ -62,7 +62,7 @@ export const WorkPage = () => {
                 </div>
             </section>
             <section aria-labelledby="h-all">
-                <SecHead num="Β" title="Every stop, in order" id="h-all" lede="The same stars as a list, cluster by cluster, newest first."/>
+                <SecHead num="β" title="Every stop, in order" id="h-all" lede="The same stars as a list, cluster by cluster, newest first."/>
                 <div className="stack" style={{gap: 48}}>
                     {workData.clusters.map((c) => (
                         <div key={c.id}>

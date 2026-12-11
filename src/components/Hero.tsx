@@ -4,7 +4,7 @@ import {ProjectsHero, WorkHero} from "@/components/MapHeroes";
 import {motionPaused} from "@/lib/motion";
 import {site} from "@/content/site";
 import {useTheme} from "@/hooks/useTheme";
-import {fmtXf, heroHeight, type Hero as HeroKey, type Xf} from "@/lib/camera";
+import {fmtXf, heroHeight, SKY_H, SKY_W, type Hero as HeroKey, type Xf} from "@/lib/camera";
 import {useMaps} from "@/state/maps";
 
 interface Props {
@@ -47,7 +47,7 @@ export const Hero = ({hero, xf, xfTransition, content}: Props) => {
     return (
         <>
             <div ref={el} className="hero" style={{height: h, transition: motionPaused() ? "none" : "height 560ms cubic-bezier(.2,.7,.2,1)"}}>
-                <div className="sky" role="img" style={{width: 4480, height: 2624, transform: fmtXf(xf), transition: xfTransition}}
+                <div className="sky" role="img" style={{width: SKY_W, height: SKY_H, transform: fmtXf(xf), transition: xfTransition}}
                      aria-label="A mosaic of space: nebulae in teal, violet and amber, a ringed planet at the top left and a comet far below, one canvas shared by every page.">
                     <img src={`/sky/${t}-space.png`} alt="" draggable={false}/>
                     <img className="shim" src={`/sky/${t}-shim.svg`} alt="" draggable={false}/>

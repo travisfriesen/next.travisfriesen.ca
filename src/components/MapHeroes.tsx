@@ -20,7 +20,7 @@ export const WorkHero = () => {
         },
     }));
     const labels: MapLabel[] = m.clusters.map((c) => ({key: c.id, name: c.name, lx: c.lx, ly: c.ly}));
-    return <MapView kind="work" id="wmap" tiles={m.tiles} pins={pins} labels={labels} num="Α" title={site.pages.work.title}
+    return <MapView kind="work" id="wmap" tiles={m.tiles} pins={pins} labels={labels} num="α" title={site.pages.work.title}
                     lede={site.pages.work.lede} ariaLabel={site.pages.work.alt ?? ""}/>;
 };
 
@@ -45,7 +45,7 @@ export const ProjectsHero = () => {
             maps.frameBox("projects", s);
         },
     }));
-    return <MapView kind="projects" id="pmap" tiles={m.tiles} pins={pins} labels={labels} num="Α" title={site.pages.projects.title}
+    return <MapView kind="projects" id="pmap" tiles={m.tiles} pins={pins} labels={labels} num="α" title={site.pages.projects.title}
                     lede={site.pages.projects.lede} ariaLabel={site.pages.projects.alt ?? ""}/>;
 };
 

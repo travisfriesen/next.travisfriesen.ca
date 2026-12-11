@@ -27,7 +27,7 @@ export const HomePage = () => {
     return (
         <main className="pad page home">
             <section id="about" aria-labelledby="h-about">
-                <SecHead num="Α" title={site.about.title} id="h-about" lede={profile.data.intro}/>
+                <SecHead num="α" title={site.about.title} id="h-about" lede={profile.data.intro}/>
                 <div className="g3">
                     {site.about.cards.map((c) => (
                         <div key={c.title} className="card"><p className="mute">{c.label}</p>
@@ -38,7 +38,7 @@ export const HomePage = () => {
             </section>
 
             <section id="work" aria-labelledby="h-work">
-                <SecHead num="Β" title={site.selected.title} id="h-work"/>
+                <SecHead num="β" title={site.selected.title} id="h-work"/>
                 <div style={{display: "flex", flexWrap: "wrap", alignItems: "baseline", justifyContent: "space-between", gap: 16, margin: "-20px 0 32px"}}>
                     <p className="mute" style={{maxWidth: "64ch"}}>{site.selected.lede}</p>
                     <Link to="/projects" style={{minHeight: 44, display: "inline-flex", alignItems: "center"}}>{site.selected.linkLabel}</Link>
@@ -62,7 +62,7 @@ export const HomePage = () => {
             </section>
 
             <section id="toolkit" aria-labelledby="h-toolkit">
-                <SecHead num="Γ" title={site.toolkit.title} id="h-toolkit" lede={site.toolkit.lede}/>
+                <SecHead num="γ" title={site.toolkit.title} id="h-toolkit" lede={site.toolkit.lede}/>
                 <div className="floor">
                     {tiers.map((s, i) => (
                         <div key={s.slug} className="tile" style={{width: `${floor[i % floor.length]![1]}%`, backgroundColor: floor[i % floor.length]![0]}}>
@@ -73,7 +73,7 @@ export const HomePage = () => {
             </section>
 
             <section id="path" aria-labelledby="h-path">
-                <SecHead num="Δ" title={site.path.title} id="h-path"/>
+                <SecHead num="δ" title={site.path.title} id="h-path"/>
                 <div style={{display: "flex", flexWrap: "wrap", alignItems: "baseline", justifyContent: "space-between", gap: 16, margin: "-20px 0 32px"}}>
                     <p className="mute" style={{maxWidth: "64ch"}}>{site.path.lede}</p>
                     <Link to="/work" style={{minHeight: 44, display: "inline-flex", alignItems: "center"}}>{site.path.linkLabel}</Link>
@@ -95,7 +95,7 @@ export const HomePage = () => {
             </section>
 
             <section id="contact" aria-labelledby="h-contact" style={{paddingBottom: 88}}>
-                <SecHead num="Ε" title={site.contact.title} id="h-contact" lede={site.contact.lede}/>
+                <SecHead num="ε" title={site.contact.title} id="h-contact" lede={site.contact.lede}/>
                 <div className="g2">
                     <ContactForm/>
                     <Console/>

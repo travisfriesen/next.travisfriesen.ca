@@ -1,9 +1,9 @@
 {
   "systems": [
-    {"id": "web", "name": "Web and platforms", "at": [22, 36]},
-    {"id": "infra", "name": "Infrastructure", "at": [68, 44]},
-    {"id": "bots", "name": "Bots", "at": [116, 36]},
-    {"id": "hardware", "name": "Hardware", "at": [164, 44]}
+    {"id": "web", "name": "Web and platforms", "at": [32, 38]},
+    {"id": "infra", "name": "Infrastructure", "at": [86, 44]},
+    {"id": "bots", "name": "Bots", "at": [126, 36]},
+    {"id": "hardware", "name": "Hardware", "at": [166, 44]}
   ],
   "projects": [
     {"id": "tessellatepos", "slug": "tessellatepos", "system": "web", "order": 1, "icon": "temple", "year": "2026"},

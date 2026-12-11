@@ -48,7 +48,7 @@ const commands: Record<string, () => string> = {
     whoami: () => `${profile.data.name}: ${profile.data.role}`,
     ls: () => "work/  projects/  blog/  contact",
     stack: () => skills.map((s) => `${s.data.title}: ${s.data.items.slice(0, 4).join(", ")}`).join("\n"),
-    oracle: () => "The oracle says: your build will pass on the second try.",
+    oracle: () => "The oracle says: your build will pass on the third try.",
     sudo: () => "Nice try. This floor is laid in stone.",
     ping: () => "PONG from the edge of the map. Round trip: about 2.6 light-seconds.",
     scan: () => "Scanning margins: one rocket, assorted satellites, at least one visitor. Click the rocket.",
@@ -67,7 +67,7 @@ const commands: Record<string, () => string> = {
 export const Console = () => {
     const navigate = useNavigate();
     const [cmd, setCmd] = useState("");
-    const [log, setLog] = useState<Line[]>([{text: "Tesserae console. Type help, or press a chip.", color: "var(--mute)"}]);
+    const [log, setLog] = useState<Line[]>([{text: "Tesserae console. Type help.", color: "var(--mute)"}]);
     const logEl = useRef<HTMLDivElement>(null);
 
     const say = (lines: Line[]) => {
@@ -102,9 +102,6 @@ export const Console = () => {
                 <input aria-label="Console command" value={cmd} autoComplete="off" spellCheck={false}
                        onChange={(e) => setCmd(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); run(cmd); } }}/>
                 <span className="caret" aria-hidden="true" style={{width: 10, height: 20, background: "var(--gold)"}}/>
-            </div>
-            <div className="tags">
-                {["help", "about", "kubectl get nodes", "fastfetch", "launch"].map((c) => <button key={c} type="button" className="chip" onClick={() => run(c)}>{c}</button>)}
             </div>
         </div>
     );

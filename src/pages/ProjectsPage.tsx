@@ -77,7 +77,7 @@ export const ProjectsPage = () => {
                 </div>
             </section>
             <section aria-labelledby="h-allp">
-                <SecHead num="Β" title="Every project" id="h-allp" lede="The system chips above filter this list too."/>
+                <SecHead num="β" title="Every project" id="h-allp" lede="The system chips above filter this list too."/>
                 <div className="g3">
                     {projData.projects.filter((p) => filter === "all" || p.system === filter).map((p) => (
                         <article key={p.id} className="card stack" style={{gap: 14}}>

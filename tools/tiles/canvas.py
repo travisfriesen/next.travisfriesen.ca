@@ -1,10 +1,11 @@
 import math, random, sys
 from PIL import Image, ImageDraw
-import os
 theme = sys.argv[1]; LIGHT = theme == 'light'
-OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(__file__), '..', '..', 'public', 'sky')
-T = 16; W, H = 280, 164
-O = {'home': (4, 4), 'work': (104, 4), 'proj': (4, 56), 'blog': (104, 146)}
+import os
+OUT = os.environ.get('OUT', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'public', 'sky')); os.makedirs(OUT, exist_ok=True)
+T = 16; W, H = int(os.environ.get('W', 480)), 164   # W tiles wide: 480 tiles = 7680px covers screens up to ~5000px wide
+# region origins (tiles). Home/blog are centred with >=160 tiles of sky either side so ultra-wide screens never see the edge.
+O = {'home': (180, 4), 'work': (300, 4), 'proj': (140, 56), 'blog': (180, 146)}
 B = [[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]]
 if LIGHT:
     SKY=['#3B7CA6','#5C9CBB','#86BFCF','#B5DCDD','#D9EEE6']
@@ -48,7 +49,7 @@ def dith(v,ramp,x,y):
 # planet (home region), local coords
 CX,CY,R=63.5,21.5,11.5; TILT=0.24; RI,RO=1.32*R,2.15*R; MX,MY,MR=83,36,2.2
 L=(-0.62,-0.5,0.6); ln=math.sqrt(sum(c*c for c in L)); L=[c/ln for c in L]
-def textmask(x,y): return math.hypot((x-18)/38,(y-23)/27) if LIGHT else math.hypot((x-16)/26,(y-24)/17)
+def textmask(x,y): return math.hypot((x-29)/50,(y-24)/38) if LIGHT else math.hypot((x-16)/26,(y-24)/17)
 def ring(x,y):
     dx,dy=x-CX,(y-CY)/TILT; d=math.hypot(dx,dy)
     if not(RI<=d<=RO): return None
@@ -91,7 +92,7 @@ def comet(x,y,sx):
     return None
 def sky(x,y,sx):
     X,Y=x+.5,y+.5; bx=x+sx
-    band=max(0,1-abs((Y-(78+(X-140)*0.13))/16))
+    band=max(0,1-abs((Y-(78+(X-W/2)*0.13))/16))
     n=fbm(X,Y); dens=sstep(0.44,0.78,n)*(0.55+0.45*nD(X,Y))
     dens=min(1,dens+0.55*band*sstep(0.25,0.7,fbm(X*1.6+50,Y*1.6)))
     hx,hy=bx,y
@@ -100,12 +101,14 @@ def sky(x,y,sx):
     ox,oy=O['home']; kind='s'
     lx,ly=x-ox,y-oy
     in_home=0<=lx<90 and 0<=ly<44
-    tm=textmask(lx,ly) if in_home else 9
-    if tm<1.0:  # keep calm, readable haze behind the home text
-        k=sstep(0.7,1.0,tm) if LIGHT else sstep(0.2,1.0,tm); dens*=k
-        base=0.38+0.62*(1-k) if LIGHT else 0.15*k
-    else:
-        base=0.12+0.5*(0.55*nA[1](X,Y)+0.45*nA[2](X,Y)) if not LIGHT else 0.05+0.5*(0.55*nA[1](X,Y)+0.45*nA[2](X,Y))
+    tm=textmask(lx,ly)
+    b0=(0.12+0.5*(0.55*nA[1](X,Y)+0.45*nA[2](X,Y))) if not LIGHT else (0.05+0.5*(0.55*nA[1](X,Y)+0.45*nA[2](X,Y)))
+    base=b0
+    lim=1.7 if LIGHT else 1.0
+    if tm<lim:  # calm, readable haze behind the home text, feathered out gently
+        k=sstep(0.35,lim,tm) if LIGHT else sstep(0.2,1.0,tm)
+        dens*=k
+        base=(b0+(1.0-b0)*(1-k)) if LIGHT else 0.15*k
     if dens>0.14:
         return dith(0.1+0.9*(dens-0.14)/0.86,ramp,bx,y),'n'
     return dith(base,SKY,bx,y),'s'
@@ -128,28 +131,28 @@ for y in range(H):
         d.rectangle((x*T+2,y*T+2,x*T+T-1,y*T+T-1),fill=A[y][x][0])
 im=im.convert('P',palette=Image.ADAPTIVE,colors=128)
 tag='L' if LIGHT else 'D'
-im.save(OUT+f'/{tag}-space.png',optimize=True)
+im.save(f'{OUT}/{tag}-space.png',optimize=True)
 hd=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W*T} {H*T}" width="{W*T}" height="{H*T}" shape-rendering="crispEdges">'
 rng=random.Random(5)
 sh=[f'<rect x="{x*T+2}" y="{y*T+2}" width="14" height="14" fill="{Bp[y][x][0]}"/>' for y in range(H) for x in range(W) if Bp[y][x][0]!=A[y][x][0] and (A[y][x][1] in 'prg' or (A[y][x][1]=='n' and rng.random()<0.2))]
-open(OUT+f'/{tag}-shim.svg','w').write(hd+''.join(sh)+'</svg>')
+open(f'{OUT}/{tag}-shim.svg','w').write(hd+''.join(sh)+'</svg>')
 hx,hy=O['home']; bx,by=O['blog']
 st=[]
 for y in range(H):
     for x in range(W):
         if A[y][x][1] in 'sn':
             lx,ly=x-hx,y-hy
-            if 0<=lx<90 and 0<=ly<44 and textmask(lx,ly)<1.05: continue
+            if textmask(lx,ly)<(1.7 if LIGHT else 1.05): continue
             p=0.030 if A[y][x][1]=='s' else 0.012
             if rng.random()<p: st.append((x,y,rng.choice(STAR)))
 cr=[]
 for _ in range(70):
     cx,cy=rng.randrange(3,W-3),rng.randrange(3,H-3)
     lx,ly=cx-hx,cy-hy
-    if 0<=lx<90 and 0<=ly<44 and textmask(lx,ly)<1.3: continue
+    if textmask(lx,ly)<(1.7 if LIGHT else 1.3): continue
     if A[cy][cx][1] not in 'sn': continue
     c0='#FFFFFF' if LIGHT else '#FFF7E0'
     cr.append((cx,cy,c0))
     for ddx,ddy in [(1,0),(-1,0),(0,1),(0,-1)]: cr.append((cx+ddx,cy+ddy,'#F3E6C8' if not LIGHT else '#E9F5EE'))
-open(OUT+f'/{tag}-stars.svg','w').write(hd+''.join(f'<rect x="{x*T+2}" y="{y*T+2}" width="14" height="14" fill="{c}"/>' for x,y,c in st+cr)+'</svg>')
+open(f'{OUT}/{tag}-stars.svg','w').write(hd+''.join(f'<rect x="{x*T+2}" y="{y*T+2}" width="14" height="14" fill="{c}"/>' for x,y,c in st+cr)+'</svg>')
 print(theme,len(sh),len(st),len(cr))
