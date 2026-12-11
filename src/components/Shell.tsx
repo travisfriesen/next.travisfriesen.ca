@@ -1,5 +1,6 @@
 import {useEffect, useRef, useState, type CSSProperties} from "react";
 import {Routes, useLocation, type Location} from "react-router";
+import {Decos} from "@/components/Decos";
 import {Footer} from "@/components/Footer";
 import {Hero} from "@/components/Hero";
 import {MotionToggle} from "@/components/MotionToggle";
@@ -27,6 +28,7 @@ export const Shell = ({children}: {children: ReactNode}) => {
     const maps = useMaps();
     const [shown, setShown] = useState<Location>(location);
     const [phase, setPhase] = useState<Phase>("idle");
+    const [seed, setSeed] = useState(() => Math.floor(Math.random() * 100000));
     const [mid, setMid] = useState<Xf | null>(null);
     const shownRef = useRef(shown);
     shownRef.current = shown;
@@ -46,6 +48,7 @@ export const Shell = ({children}: {children: ReactNode}) => {
         const land = () => {
             if (!location.hash) window.scrollTo(0, 0);
             setShown(location);
+            setSeed(Math.floor(Math.random() * 100000));
         };
         if (motionPaused() || from === to) {
             resetCams();
@@ -94,6 +97,7 @@ export const Shell = ({children}: {children: ReactNode}) => {
             <TopBar/>
             <Hero hero={hero} xf={xf} xfTransition={xfTransition} content={content}/>
             <div className="bodywrap" style={body}>
+                <Decos seed={seed} salt={shown.pathname.length}/>
                 <Routes location={shown}>{children}</Routes>
             </div>
             <Footer/>
