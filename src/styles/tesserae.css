@@ -207,3 +207,5 @@ a.iconlink:hover{background:var(--ochre);color:var(--onaccent);box-shadow:inset 
 .home-intro-m .eyebrow{font-size:22px;color:var(--gold);margin-bottom:16px}
 :root[data-theme="light"] .floor .tile>span{background:var(--glass);padding:2px 10px}
 .card,.card p,.card a,.card li,.card h2,.card h3,.card .px,.cardtitle{overflow-wrap:anywhere;min-width:0}
+/* OS Pixel Sans ships one weight; synthetic bold smears its pixel grid, so never ask for it. */
+h1,h2,h3,h4,.px,.brand,.wm,.h2,.cardtitle,.maplabel{font-weight:400;font-synthesis:none}
