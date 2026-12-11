@@ -1,5 +1,5 @@
 /* Tesserae nocturne. Dark is the default; the light palette swaps the same variables. */
-@font-face{font-family:"TN Display";src:url(/fonts/OSPixelSans.ttf) format("truetype"),local("OS Pixel Sans");size-adjust:200%;font-display:swap}
+@font-face{font-family:"TN Display";src:url(/fonts/OSPixelSans.ttf) format("truetype"),local("OS Pixel Sans");size-adjust:200%;ascent-override:40%;descent-override:10%;line-gap-override:0%;font-display:swap}
 @font-face{font-family:"Departure Mono";src:url(/fonts/dm.woff2) format("woff2");font-display:swap}
 
 :root,:root[data-theme="dark"]{

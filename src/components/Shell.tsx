@@ -60,7 +60,6 @@ export const Shell = ({children}: {children: ReactNode}) => {
             window.setTimeout(() => setPhase("idle"), 1700),
         ];
         // The swoop reads the camera once, at the moment the route changes.
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [location]);
 
     useEffect(() => () => timers.current.forEach(clearTimeout), []);
