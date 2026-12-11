@@ -15,8 +15,10 @@ export const heroHeight = (h: Hero, vw: number) => ({home: 640, work: mapHeight(
 export const world = (k: MapKind) => ({WW: MAP_TILES[k].W * 16, WH: MAP_TILES[k].H * 16});
 export const fitZoom = (k: MapKind, vw: number) => {
     const {WW, WH} = world(k);
-    return Math.max(vw / WW, mapHeight(vw) / WH);
+    return Math.ceil(Math.max(vw / WW, mapHeight(vw) / WH) * 16) / 16;
 };
+/** Zoom in whole 1/16 steps so the 16px tile pitch and 2px grout stay whole device pixels. */
+const snap = (z: number) => Math.round(z * 16) / 16;
 export const freshCam = (k: MapKind, vw: number): Cam => {
     const {WW, WH} = world(k);
     return {x: WW / 2, y: WH / 2, z: fitZoom(k, vw)};
@@ -24,7 +26,7 @@ export const freshCam = (k: MapKind, vw: number): Cam => {
 
 export const clampCam = (k: MapKind, vw: number, c: Cam): Cam => {
     const {WW, WH} = world(k), vh = mapHeight(vw);
-    const z = Math.max(fitZoom(k, vw), Math.min(3, c.z));
+    const z = Math.max(fitZoom(k, vw), Math.min(3, snap(c.z)));
     const hx = vw / (2 * z), hy = vh / (2 * z);
     return {
         z,
@@ -55,6 +57,6 @@ export const midXf = (a: Xf, aH: number, b: Xf, bH: number, vw: number): Xf => {
     };
 };
 
-export const fmtXf = (c: Xf) => `translate(${c.tx.toFixed(1)}px, ${c.ty.toFixed(1)}px) scale(${c.z.toFixed(4)})`;
+export const fmtXf = (c: Xf) => `translate(${Math.round(c.tx)}px, ${Math.round(c.ty)}px) scale(${c.z.toFixed(4)})`;
 export const camTransform = (vw: number, c: Cam) =>
-    `translate(${(vw / 2 - c.x * c.z).toFixed(1)}px, ${(mapHeight(vw) / 2 - c.y * c.z).toFixed(1)}px) scale(${c.z.toFixed(4)})`;
+    `translate(${Math.round(vw / 2 - c.x * c.z)}px, ${Math.round(mapHeight(vw) / 2 - c.y * c.z)}px) scale(${c.z.toFixed(4)})`;

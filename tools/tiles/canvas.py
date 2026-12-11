@@ -135,7 +135,13 @@ im.save(f'{OUT}/{tag}-space.png',optimize=True)
 hd=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W*T} {H*T}" width="{W*T}" height="{H*T}" shape-rendering="crispEdges">'
 rng=random.Random(5)
 sh=[f'<rect x="{x*T+2}" y="{y*T+2}" width="14" height="14" fill="{Bp[y][x][0]}"/>' for y in range(H) for x in range(W) if Bp[y][x][0]!=A[y][x][0] and (A[y][x][1] in 'prg' or (A[y][x][1]=='n' and rng.random()<0.2))]
-open(f'{OUT}/{tag}-shim.svg','w').write(hd+''.join(sh)+'</svg>')
+NSH,NST=4,3
+def split(items,n,name):
+    # each group blinks on its own clock, so the sky shimmers instead of flipping all at once
+    gs=[[] for _ in range(n)]
+    for it in items: gs[rng.randrange(n)].append(it)
+    for i,g in enumerate(gs): open(f'{OUT}/{tag}-{name}{i}.svg','w').write(hd+''.join(g)+'</svg>')
+split(sh,NSH,'shim')
 hx,hy=O['home']; bx,by=O['blog']
 st=[]
 for y in range(H):
@@ -154,5 +160,5 @@ for _ in range(70):
     c0='#FFFFFF' if LIGHT else '#FFF7E0'
     cr.append((cx,cy,c0))
     for ddx,ddy in [(1,0),(-1,0),(0,1),(0,-1)]: cr.append((cx+ddx,cy+ddy,'#F3E6C8' if not LIGHT else '#E9F5EE'))
-open(f'{OUT}/{tag}-stars.svg','w').write(hd+''.join(f'<rect x="{x*T+2}" y="{y*T+2}" width="14" height="14" fill="{c}"/>' for x,y,c in st+cr)+'</svg>')
+split([f'<rect x="{x*T+2}" y="{y*T+2}" width="14" height="14" fill="{c}"/>' for x,y,c in st+cr],NST,'stars')
 print(theme,len(sh),len(st),len(cr))

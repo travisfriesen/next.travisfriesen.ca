@@ -50,8 +50,8 @@ export const Hero = ({hero, xf, xfTransition, content}: Props) => {
                 <div className="sky" role="img" style={{width: SKY_W, height: SKY_H, transform: fmtXf(xf), transition: xfTransition}}
                      aria-label="A mosaic of space: nebulae in teal, violet and amber, a ringed planet at the top left and a comet far below, one canvas shared by every page.">
                     <img src={`/sky/${t}-space.png`} alt="" draggable={false}/>
-                    <img className="shim" src={`/sky/${t}-shim.svg`} alt="" draggable={false}/>
-                    <img className="glint" src={`/sky/${t}-stars.svg`} alt="" draggable={false}/>
+                    {[0, 1, 2, 3].map((i) => <img key={`m${i}`} className={`shim shim${i}`} src={`/sky/${t}-shim${i}.svg`} alt="" draggable={false}/>)}
+                    {[0, 1, 2].map((i) => <img key={`s${i}`} className={`glint glint${i}`} src={`/sky/${t}-stars${i}.svg`} alt="" draggable={false}/>)}
                 </div>
                 <div className="hero-layer" style={{height: h, ...content}}>
                     {hero === "home" && <HomeHero/>}
