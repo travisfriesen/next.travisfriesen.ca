@@ -1,0 +1,15 @@
+version: 1
+
+app:
+  name: travisfriesen-ca
+  image: git.travisf.ca/travisfriesen/travisfriesen.ca   # no tag, CI pins the digest
+
+sign:
+  # Own Vault role: the default `ci-sign` only admits the infrastructure org.
+  vault_role: travisfriesen-ca
+
+deploy:
+  # main -> production, dev -> dev (needs infrastructure-ci/ci PR #5 on the tag in use).
+  targets:
+    main: { environment: production, namespace: travisfriesen-ca }
+    dev:  { environment: dev, namespace: travisfriesen-ca-dev }
