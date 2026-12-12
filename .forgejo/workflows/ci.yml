@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Re-run on main with the current shared workflow. A re-run of an old run
+  # keeps the workflow it was created with.
+  workflow_dispatch:
 
 # Signing in the shared workflow logs in to Vault with this run's OIDC token.
 enable-openid-connect: true
