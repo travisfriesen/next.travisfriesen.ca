@@ -1,0 +1,7 @@
+version: 1
+
+app:
+  name: travisfriesen-ca
+  image: git.travisf.ca/travisfriesen/travisfriesen.ca   # no tag, CI pins the digest
+
+# Defaults deploy to `production` from main (see infrastructure-ci/ci defaults.yaml).

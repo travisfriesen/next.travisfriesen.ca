@@ -1,0 +1,13 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Signing in the shared workflow logs in to Vault with this run's OIDC token.
+enable-openid-connect: true
+
+jobs:
+  ci:
+    uses: infrastructure-ci/ci/.forgejo/workflows/standard-ci.yml@v1
+    secrets: inherit
