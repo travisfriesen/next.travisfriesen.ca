@@ -1,5 +1,5 @@
 # Build stage
-FROM oven/bun:1.3.13 AS builder
+FROM oven/bun:1.4.5 AS builder
 WORKDIR /usr/src/app
 
 # Copy only package files first to leverage caching
@@ -17,8 +17,13 @@ ENV NODE_ENV=production
 RUN bun run build
 
 # Production stage
-FROM oven/bun:1.3.13-slim AS production
+FROM oven/bun:1.4.5-slim AS production
 WORKDIR /usr/src/app
+
+# Pick up Debian security fixes published after the base image was built.
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
 
 # Copy the standalone output and static files
 COPY --from=builder /usr/src/app/.next/standalone ./
