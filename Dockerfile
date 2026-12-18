@@ -1,5 +1,5 @@
 # Build stage
-FROM oven/bun:1.4.5 AS builder
+FROM oven/bun:1.5.0 AS builder
 WORKDIR /usr/src/app
 
 # Copy only package files first to leverage caching
@@ -17,7 +17,7 @@ ENV NODE_ENV=production
 RUN bun run build
 
 # Production stage
-FROM oven/bun:1.4.5-slim AS production
+FROM oven/bun:1.5.0-slim AS production
 WORKDIR /usr/src/app
 
 # Pick up Debian security fixes published after the base image was built.
